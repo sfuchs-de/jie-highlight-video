@@ -1,0 +1,5 @@
+Title: Optimal Tariffs Under Oligopoly
+
+How does market power change optimal tariffs and trade agreements? We study optimal tariffs and trade agreements in a two-country general equilibrium model with oligopolistic competition and variable markups. When large firms compete across borders, domestic policy raises border barriers on foreign firms, generating profit shifting as foreign markups and profits shift toward domestic producers.
+
+Proposition 1 characterizes unilateral Nash tariffs under oligopoly. Proposition 2 shows that markup distortions push Nash tariffs above standard terms-of-trade benchmarks, so optimal tariffs exceed standard benchmarks. Proposition 3 establishes when reciprocal trade agreements restore efficiency when cooperation addresses markup distortions. Market power raises unilateral tariffs and changes unilateral trade policy and cooperation.

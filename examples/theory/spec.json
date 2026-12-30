@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "slug": "optimal-tariffs-oligopoly",
+    "paper_type": "theory",
+    "short_title": "Optimal Tariffs Under Oligopoly",
+    "authors": "Author One · Author Two",
+    "affiliations": "University A · University B",
+    "doi_bare": "10.1016/j.jinteco.2026.000001",
+    "source_note": "Example theory template — Journal of International Economics."
+  },
+  "cover": {
+    "kicker": "New Research",
+    "title": "Optimal Tariffs ==Under Oligopoly==",
+    "question": "How does market power change optimal tariffs and trade agreements?",
+    "meta_strip": "Two-country general equilibrium · oligopolistic competition"
+  },
+  "idea": {
+    "kicker": "Model",
+    "headline": "Variable markups ==in general equilibrium==",
+    "steps": [
+      {
+        "num": "01",
+        "title": "General equilibrium",
+        "body": "Two-country model when large firms compete across borders."
+      },
+      {
+        "num": "02",
+        "title": "Oligopoly",
+        "body": "Market power with variable markups and profit shifting."
+      },
+      {
+        "num": "03",
+        "title": "Trade policy",
+        "body": "Unilateral tariffs and reciprocal agreements restore efficiency."
+      }
+    ]
+  },
+  "visual": {
+    "mode": "mechanism_diagram",
+    "kicker": "Mechanism",
+    "headline": "How unilateral tariffs ==shift foreign markups==",
+    "nodes": [
+      { "tag": "01 · Policy", "title": "Unilateral tariffs", "body": "Domestic policy raises border barriers on foreign firms.", "core": false },
+      { "tag": "02 · Markups", "title": "Variable markups", "body": "Foreign markups and profits shift toward domestic producers.", "core": true },
+      { "tag": "03 · Equilibrium", "title": "Optimal tariffs", "body": "Markup distortions push Nash tariffs above standard benchmarks.", "core": false }
+    ],
+    "implication_label": "Equilibrium",
+    "implication": "Reciprocal trade agreements restore efficiency when cooperation addresses markup distortions."
+  },
+  "findings": {
+    "kicker": "Main Results",
+    "headline": "Market power ==raises unilateral tariffs==",
+    "items": [
+      { "mark": "Prop. 1", "label": "Equilibrium", "title": "Nash tariffs", "body": "Characterizes unilateral Nash tariffs under oligopoly.", "featured": false },
+      { "mark": "Prop. 2", "label": "Variable Markups", "title": "Markup distortions", "body": "Optimal tariffs exceed standard terms-of-trade benchmarks.", "featured": true },
+      { "mark": "Prop. 3", "label": "Policy", "title": "Trade agreements", "body": "Establishes when reciprocal trade agreements restore efficiency.", "featured": false }
+    ]
+  },
+  "outro": {
+    "thesis": "Market power changes ==unilateral trade policy== and cooperation.",
+    "subtitle": "Optimal tariffs and trade agreements — Journal of International Economics."
+  },
+  "verification": {
+    "strict_draft_vocabulary": true,
+    "sources": {
+      "paper_draft": {
+        "path": "draft_excerpt.txt",
+        "authority": "accepted_manuscript",
+        "label": "Theory example excerpt"
+      }
+    },
+    "contribution_coverage": {
+      "data": { "highlighted_in_paper": false, "reason": "Pure theory paper." },
+      "theory": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scenes 2, 3 & 4",
+        "summary": "Two-country oligopoly model linking variable markups to unilateral tariffs and trade agreements.",
+        "source_id": "paper_draft",
+        "verbatim_quote": "two-country general equilibrium model with oligopolistic competition and variable markups",
+        "required_terms": ["oligopoly", "markups", "tariffs", "agreements"]
+      },
+      "empirics": { "highlighted_in_paper": false, "reason": "Pure theory paper." },
+      "quantitative": { "highlighted_in_paper": false, "reason": "Pure theory paper." }
+    },
+    "claims": [
+      {
+        "scene": "Scenes 2–4 (Propositions 1–3)",
+        "rendered_claim": "Variable markups under oligopoly raise optimal tariffs above terms-of-trade benchmarks; reciprocal agreements restore efficiency.",
+        "numbers_used": [],
+        "source_id": "paper_draft",
+        "verbatim_quotes": [
+          "markup distortions push Nash tariffs above standard terms-of-trade benchmarks",
+          "reciprocal trade agreements restore efficiency"
+        ]
+      }
+    ]
+  }
+}

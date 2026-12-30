@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "slug": "tariff-shocks-firms",
+    "paper_type": "empirical",
+    "short_title": "Tariff Shocks and Firm Adjustments",
+    "authors": "Author One · Author Two",
+    "affiliations": "University A · University B",
+    "doi_bare": "10.1016/j.jinteco.2026.000002",
+    "source_note": "Example empirical template — Journal of International Economics."
+  },
+  "cover": {
+    "kicker": "New Research",
+    "title": "Tariff Shocks and ==Firm Adjustments==",
+    "question": "How do importers adjust sourcing and prices after a sudden tariff increase?",
+    "meta_strip": "Transaction-level customs shipments · 2015–2022"
+  },
+  "idea": {
+    "kicker": "Empirical Design",
+    "headline": "Event-study design ==from customs shipments==",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Customs shipments",
+        "body": "Monthly transaction-level customs shipments matched to domestic prices."
+      },
+      {
+        "num": "02",
+        "title": "Event-study",
+        "body": "Comparing exposed versus unaffected product lines around the tariff date."
+      },
+      {
+        "num": "03",
+        "title": "Prices & sourcing",
+        "body": "Track border prices, supplier switching, and retail pass-through."
+      }
+    ]
+  },
+  "visual": {
+    "mode": "author_exhibit",
+    "kicker": "Main Evidence",
+    "headline": "Import prices rise immediately; ==sourcing adjusts slowly==",
+    "exhibit_label": "Figure 1",
+    "caption": "Event-study response of border prices and import volumes",
+    "image_path": "figure1.png",
+    "takeaway_kicker": "Main Pattern",
+    "takeaway_title": "Near-complete pass-through",
+    "takeaway_body": "Tariff-inclusive border prices rise within two quarters while import volumes reallocate slowly."
+  },
+  "findings": {
+    "kicker": "Empirical Findings",
+    "headline": "High price pass-through. ==Gradual supplier switching.==",
+    "items": [
+      {
+        "mark": "+9.2%",
+        "label": "Pass-Through",
+        "title": "Tariff-inclusive import prices",
+        "body": "Import prices rise within two quarters following a 10% tariff.",
+        "featured": true
+      },
+      {
+        "mark": "−18%",
+        "label": "Sourcing Margin",
+        "title": "Targeted import volumes",
+        "body": "Targeted import volumes fall after four quarters as buyers switch.",
+        "featured": false
+      },
+      {
+        "mark": "+6.4%",
+        "label": "Heterogeneity",
+        "title": "Third-country imports",
+        "body": "Third-country imports from unaffected partner countries rise over two years.",
+        "featured": false
+      }
+    ]
+  },
+  "outro": {
+    "thesis": "Tariff costs pass through quickly ==while supply chains reallocate slowly.==",
+    "subtitle": "Transaction-level customs shipments and tariff shocks — Journal of International Economics."
+  },
+  "verification": {
+    "strict_draft_vocabulary": true,
+    "sources": {
+      "paper_draft": {
+        "path": "draft_excerpt.txt",
+        "authority": "accepted_manuscript",
+        "label": "Empirical example excerpt"
+      }
+    },
+    "contribution_coverage": {
+      "data": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scene 2 (step 1)",
+        "summary": "Monthly transaction-level customs shipments matched to domestic prices (2015–2022).",
+        "source_id": "paper_draft",
+        "verbatim_quote": "monthly transaction-level customs shipments matched to domestic prices from 2015 to 2022",
+        "required_terms": ["customs shipments", "domestic prices"]
+      },
+      "theory": { "highlighted_in_paper": false, "reason": "Reduced-form empirical paper." },
+      "empirics": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scene 2 (step 2), Scene 3 & Scene 4",
+        "summary": "Event-study estimates comparing exposed vs. unaffected product lines around the tariff date.",
+        "source_id": "paper_draft",
+        "verbatim_quote": "event-study design comparing exposed versus unaffected product lines around the tariff date",
+        "required_terms": ["event-study", "pass-through", "supplier switching"]
+      },
+      "quantitative": { "highlighted_in_paper": false, "reason": "No structural counterfactuals." }
+    },
+    "claims": [
+      {
+        "scene": "Scene 4 (Empirical Findings)",
+        "rendered_claim": "Following a 10% tariff, import prices rise +9.2%, targeted volumes fall −18%, and third-country imports rise +6.4%.",
+        "numbers_used": ["10%", "+9.2%", "−18%", "+6.4%"],
+        "source_id": "paper_draft",
+        "verbatim_quotes": [
+          "Following a 10% tariff, tariff-inclusive import prices rise by +9.2% within two quarters",
+          "Targeted import volumes fall by −18% after four quarters",
+          "third-country imports from unaffected partner countries rise by +6.4% over two years"
+        ]
+      }
+    ]
+  }
+}

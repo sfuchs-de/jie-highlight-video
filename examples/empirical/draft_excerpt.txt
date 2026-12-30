@@ -1,0 +1,5 @@
+Title: Tariff Shocks and Firm Adjustments
+
+How do importers adjust sourcing and prices after a sudden tariff increase? Using monthly transaction-level customs shipments matched to domestic prices from 2015 to 2022, we build an event-study design comparing exposed versus unaffected product lines around the tariff date to track border prices, supplier switching, and retail pass-through.
+
+Figure 1 shows the event-study response of border prices and import volumes: import prices rise immediately with near-complete pass-through while sourcing adjusts slowly. Following a 10% tariff, tariff-inclusive import prices rise by +9.2% within two quarters (high price pass-through). Targeted import volumes fall by −18% after four quarters as buyers switch on the sourcing margin, while third-country imports from unaffected partner countries rise by +6.4% over two years with heterogeneity across buyers. Overall, tariff costs pass through quickly while supply chains reallocate slowly, with gradual supplier switching.

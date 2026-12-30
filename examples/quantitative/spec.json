@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "slug": "home-trade-share",
+    "paper_type": "quantitative",
+    "short_title": "“Oh, give me a home (trade share)”",
+    "authors": "Colin J. Hottman · Ryan Monarch",
+    "affiliations": "Federal Reserve Board · Syracuse University",
+    "doi_bare": "10.1016/j.jinteco.2026.104354",
+    "source_note": "Hottman & Monarch, Journal of International Economics (2026)."
+  },
+  "cover": {
+    "kicker": "New Research",
+    "title": "“Oh, give me a ==home (trade share)==”",
+    "question": "How exposed are different types of consumers to international trade?",
+    "meta_strip": "U.S. demographic groups · 1996–2018"
+  },
+  "idea": {
+    "kicker": "Contribution",
+    "headline": "Constructing ==home trade shares== by group",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Data",
+        "body": "Home trade shares by age, race, education, marital, and urban status."
+      },
+      {
+        "num": "02",
+        "title": "Model & elasticities",
+        "body": "Build group price indexes, recover elasticities, and include taste change."
+      },
+      {
+        "num": "03",
+        "title": "Counterfactuals",
+        "body": "Analyze inflation, welfare gains, and import price shocks."
+      }
+    ]
+  },
+  "visual": {
+    "mode": "qualitative_shift",
+    "kicker": "Home Trade Shares · 1996 → 2018",
+    "headline": "Home trade shares fell — ==with variation across groups==",
+    "start_label": "1996",
+    "end_label": "2018",
+    "left_axis_label": "More imported",
+    "right_axis_label": "More domestic",
+    "x_min": 86.5,
+    "x_max": 94.5,
+    "ticks": [88, 90, 92, 94],
+    "tick_suffix": "%",
+    "rows": [
+      { "label": "Rural", "start": 92.6, "end": 88.8, "stat": "−3.8 pp", "note": "Largest decrease", "emphasis": "olive" },
+      { "label": "Young (under 30)", "start": 90.4, "end": 87.7, "stat": "87.7%", "note": "Lowest home share", "emphasis": "ink" },
+      { "label": "Black", "start": 90.3, "end": 88.9, "stat": "−1.4 pp", "note": "Smallest decrease", "emphasis": "muted" },
+      { "label": "Older (over 60)", "start": 93.6, "end": 90.8, "stat": "90.8%", "note": "Highest home share", "emphasis": "muted" }
+    ]
+  },
+  "findings": {
+    "kicker": "Quantitative Results",
+    "headline": "Lower inflation for all. ==Differences across groups.==",
+    "items": [
+      {
+        "mark": "−10 pp",
+        "label": "Overall Inflation",
+        "title": "Cumulative inflation held down",
+        "body": "Held down inflation with taste change (−4 pp for Black households).",
+        "featured": false
+      },
+      {
+        "mark": "~6%",
+        "label": "Gains from Trade",
+        "title": "Gains relative to autarky",
+        "body": "High for rural and young; low for Black households (smaller over 1996–2018).",
+        "featured": true
+      },
+      {
+        "mark": "+2.2% / +1.6%",
+        "label": "20% Import Price Increase",
+        "title": "Young most, older least",
+        "body": "Raises prices most for young and least for older households.",
+        "featured": false
+      }
+    ]
+  },
+  "outro": {
+    "thesis": "Consumers are differentially exposed to trade ==based on their expenditures.==",
+    "subtitle": "Differential import price inflation and gains from trade — Journal of International Economics."
+  },
+  "verification": {
+    "strict_draft_vocabulary": true,
+    "sources": {
+      "paper_draft": {
+        "path": "draft_excerpt.txt",
+        "authority": "accepted_manuscript",
+        "label": "Draft excerpt (example)"
+      }
+    },
+    "contribution_coverage": {
+      "data": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scene 2 (step 1) & Scene 3",
+        "summary": "Constructs 1996–2018 home trade shares by age, race, education, marital, and urban status.",
+        "source_id": "paper_draft",
+        "verbatim_quote": "construct \"home trade shares\" that vary by age, race, marital status, education, and urban status",
+        "required_terms": ["home trade shares", "age", "race", "education", "urban"]
+      },
+      "theory": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scene 2 (step 2) & Scene 4",
+        "summary": "Preference model incorporating taste change into adjusted import prices and welfare gains.",
+        "source_id": "paper_draft",
+        "verbatim_quote": "include taste change in a preference model",
+        "required_terms": ["model", "taste change"]
+      },
+      "empirics": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scene 2 (step 2)",
+        "summary": "Builds group price indexes and recovers group-varying trade elasticities.",
+        "source_id": "paper_draft",
+        "verbatim_quote": "build group price indexes, recover trade elasticities",
+        "required_terms": ["price indexes", "elasticities"]
+      },
+      "quantitative": {
+        "highlighted_in_paper": true,
+        "covered_in_scene": "Scene 2 (step 3) & Scene 4",
+        "summary": "Counterfactuals quantifying cumulative inflation, autarky gains, and a 20% import price increase.",
+        "source_id": "paper_draft",
+        "verbatim_quote": "analyze differences in inflation, the response to import price shocks, and welfare gains from trade",
+        "required_terms": ["counterfactuals", "inflation", "autarky", "increase"]
+      }
+    },
+    "claims": [
+      {
+        "scene": "Scene 3 (Home Trade Shares)",
+        "rendered_claim": "Rural dropped −3.8 pp vs. Black −1.4 pp; under-30 87.7% vs. over-60 90.8%.",
+        "numbers_used": ["−3.8 pp", "−1.4 pp", "87.7%", "90.8%"],
+        "source_id": "paper_draft",
+        "verbatim_quotes": [
+          "Black households had the smallest decrease (1.4 percentage points) while rural households had the largest decrease (3.8 percentage points)",
+          "lowest home share (87.7%)",
+          "highest home share (90.8%)"
+        ]
+      },
+      {
+        "scene": "Scene 4 (Quantitative Results)",
+        "rendered_claim": "Cumulative inflation −10 pp (−4 pp Black), autarky gains ~6%, and 20% import price increase +2.2% young vs. +1.6% older.",
+        "numbers_used": ["−10 pp", "−4 pp", "~6%", "20%", "+2.2%", "+1.6%"],
+        "source_id": "paper_draft",
+        "verbatim_quotes": [
+          "imports held down cumulative inflation by about 10 percentage points for the typical group, and about 4 percentage points for Black households",
+          "gains from trade relative to autarky of around 6%",
+          "uniform 20% import price increase raises overall prices most for young households (+2.2%) and least for older households (+1.6%)"
+        ]
+      }
+    ]
+  }
+}

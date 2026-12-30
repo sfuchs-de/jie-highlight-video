@@ -1,0 +1,10 @@
+Title: "Oh, give me a home (trade share)": Differential import price inflation and gains from trade across U.S. households
+DOI: 10.1016/j.jinteco.2026.104354
+
+How exposed are different types of consumers to international trade? Consumers are differentially exposed to trade based on their expenditures. In this paper, we construct "home trade shares" that vary by age, race, marital status, education, and urban status, and use these to analyze differences in inflation, the response to import price shocks, and welfare gains from trade for U.S. demographic groups over 1996-2018.
+
+Constructing home trade shares by group from consumer expenditure microdata and import data, we build group price indexes, recover trade elasticities, and include taste change in a preference model to run counterfactuals.
+
+Home trade shares fell from 1996 to 2018 with variation across groups, shifting toward more imported rather than more domestic goods. Black households had the smallest decrease (1.4 percentage points) while rural households had the largest decrease (3.8 percentage points). Under age 30 households had the lowest home share (87.7%), while over age 60 households had the highest home share (90.8%).
+
+We find lower overall inflation for all groups: inclusive of taste change, imports held down cumulative inflation by about 10 percentage points for the typical group, and about 4 percentage points for Black households. We estimate gains from trade relative to autarky of around 6%, with differences across groups: high for rural and young households, and low for Black households, while welfare gains over 1996-2018 are smaller. A uniform 20% import price increase raises overall prices most for young households (+2.2%) and least for older households (+1.6%).

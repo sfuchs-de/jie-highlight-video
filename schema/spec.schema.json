@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JIE Research Highlight Content Spec (Locked Presentation)",
+  "description": "Content-only specification for a 30.5-second JIE Research Highlight video. Layout, colors (#FFFFFF / #9E9018 / #181711), typography, resolution (1920x1080 @ 30fps), and timing are locked by the JIE renderer. Use ==phrase== for olive-gold accent; raw HTML tags are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "cover", "idea", "visual", "findings", "outro", "verification"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "paper_type", "short_title", "authors", "affiliations", "doi_bare", "source_note"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$" },
+        "paper_type": { "type": "string", "enum": ["empirical", "theory", "quantitative"] },
+        "short_title": { "type": "string", "minLength": 3, "maxLength": 110 },
+        "authors": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "affiliations": { "type": "string", "maxLength": 160 },
+        "doi_bare": { "type": "string", "pattern": "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$" },
+        "source_note": { "type": "string", "maxLength": 140 }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kicker", "title", "question"],
+      "properties": {
+        "kicker": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 120, "description": "Plain text; wrap one short phrase in ==...== for JIE olive emphasis." },
+        "question": { "type": "string", "maxLength": 130 },
+        "meta_strip": { "type": "string", "maxLength": 90 }
+      }
+    },
+    "idea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kicker", "headline", "steps"],
+      "properties": {
+        "kicker": { "type": "string", "maxLength": 32 },
+        "headline": { "type": "string", "maxLength": 95 },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["num", "title", "body"],
+            "properties": {
+              "num": { "type": "string", "enum": ["01", "02", "03"] },
+              "title": { "type": "string", "maxLength": 42 },
+              "body": { "type": "string", "maxLength": 125 }
+            }
+          }
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "required": ["mode", "kicker", "headline"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["author_exhibit", "mechanism_diagram", "qualitative_shift"] },
+        "kicker": { "type": "string", "maxLength": 48 },
+        "headline": { "type": "string", "maxLength": 95 },
+        "exhibit_label": { "type": "string", "maxLength": 40 },
+        "caption": { "type": "string", "maxLength": 110 },
+        "image_path": { "type": "string" },
+        "takeaway_kicker": { "type": "string", "maxLength": 36 },
+        "takeaway_title": { "type": "string", "maxLength": 70 },
+        "takeaway_body": { "type": "string", "maxLength": 180 },
+        "highlight_box": {
+          "type": "object",
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "w": { "type": "number" },
+            "h": { "type": "number" }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["tag", "title", "body"],
+            "properties": {
+              "tag": { "type": "string", "maxLength": 32 },
+              "title": { "type": "string", "maxLength": 42 },
+              "body": { "type": "string", "maxLength": 120 },
+              "core": { "type": "boolean" }
+            }
+          }
+        },
+        "implication_label": { "type": "string", "maxLength": 32 },
+        "implication": { "type": "string", "maxLength": 150 },
+        "left_axis_label": { "type": "string", "maxLength": 30 },
+        "right_axis_label": { "type": "string", "maxLength": 30 },
+        "start_label": { "type": "string", "maxLength": 16 },
+        "end_label": { "type": "string", "maxLength": 16 },
+        "x_min": { "type": "number" },
+        "x_max": { "type": "number" },
+        "ticks": { "type": "array", "items": { "type": "number" } },
+        "tick_suffix": { "type": "string", "maxLength": 8 },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["label", "start", "end", "note"],
+            "properties": {
+              "label": { "type": "string", "maxLength": 32 },
+              "start": { "type": "number" },
+              "end": { "type": "number" },
+              "stat": { "type": "string", "maxLength": 16 },
+              "note": { "type": "string", "maxLength": 48 },
+              "emphasis": { "type": "string", "enum": ["olive", "ink", "muted"] }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kicker", "headline", "items"],
+      "properties": {
+        "kicker": { "type": "string", "maxLength": 36 },
+        "headline": { "type": "string", "maxLength": 95 },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mark", "label", "title", "body"],
+            "properties": {
+              "mark": { "type": "string", "maxLength": 20 },
+              "label": { "type": "string", "maxLength": 36 },
+              "title": { "type": "string", "maxLength": 48 },
+              "body": { "type": "string", "maxLength": 135 },
+              "featured": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "outro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thesis", "subtitle"],
+      "properties": {
+        "thesis": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 135 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["sources", "contribution_coverage", "claims"],
+      "properties": {
+        "strict_draft_vocabulary": { "type": "boolean", "default": true },
+        "sources": { "type": "object" },
+        "contribution_coverage": { "type": "object" },
+        "claims": { "type": "array" }
+      }
+    }
+  }
+}
