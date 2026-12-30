@@ -12,14 +12,16 @@ Clone the repo (or just give your agent the repo URL) and prompt:
 
 > Follow the instructions in `SKILL.md` at `https://github.com/sfuchs-de/jie-highlight-video` to create a JIE Research Highlight for my accepted paper `paper.pdf` (highlighting `figure1.png` as the main exhibit). Run `verify`, build `preview.html`, and package the submission zip.
 
-Requirements: **Python 3.10+ only** (zero `pip install` required for `init`, `verify`, `build --html-only`, and `bundle`). Optional local MP4 rendering uses Node 22+, Chrome, and `ffmpeg`.
+Requirements: **Python 3.10+ only** (zero `pip install` needed for `init`, `verify`, `build --html-only`, and `bundle`; `.pdf` source verification uses Poppler's `pdftotext`, while `.txt` drafts require nothing extra). Optional local MP4 rendering uses Node 22+, Chrome, and `ffmpeg`.
 
 ```bash
 # Manual CLI equivalents
-python3 scripts/jie_reel.py init my-paper --type empirical   # or theory | quantitative
+python3 scripts/jie_reel.py init my-paper --type quantitative --visual author_exhibit
 python3 scripts/jie_reel.py verify work/my-paper/spec.json
 python3 scripts/jie_reel.py build --html-only work/my-paper/spec.json
 python3 scripts/jie_reel.py bundle work/my-paper/spec.json
+# Media Editor re-render from unzipped author submission bundle:
+python3 scripts/jie_reel.py build --from-bundle spec.json
 ```
 
 ---

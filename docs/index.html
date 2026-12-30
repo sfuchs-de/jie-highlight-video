@@ -201,7 +201,8 @@
   .exhibit-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #ECE8DA; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6410; flex-shrink: 0; }
   .exhibit-cap { font-weight: 500; letter-spacing: 0; text-transform: none; color: #6E6A5E; font-size: 14.5px; font-style: italic; }
   .exhibit-img-wrap { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .exhibit-img-wrap img { max-width: 94%; max-height: 94%; object-fit: contain; transform-origin: center center; }
+  .exhibit-zoom { position: relative; display: inline-flex; align-items: center; justify-content: center; max-width: 94%; max-height: 94%; transform-origin: center center; }
+  .exhibit-zoom img { display: block; max-width: 100%; max-height: 470px; object-fit: contain; }
   .exhibit-placeholder { color: #7C7769; font-size: 21px; font-style: italic; text-align: center; padding: 36px; border: 1.5px dashed #CFC9B4; background: #FAF9F4; max-width: 78%; }
   .exhibit-hl-box { position: absolute; border: 3px solid #9E9018; background: rgba(158, 144, 24, 0.06); pointer-events: none; opacity: 0; }
   .exhibit-side { padding-left: 34px; border-left: 3px solid #9E9018; }
@@ -674,7 +675,7 @@ function validateSpecClient(spec) {
     }
   }
   if (hNums.size > 10) errors.push(`Headline numbers (${hNums.size}) exceeds limit of 10.`);
-  if (vis.mode === "author_exhibit" && !uploadedExhibitUri) {
+  if (vis.mode === "author_exhibit" && !uploadedExhibitUri && !vis.image_data_uri) {
     warnings.push("Drop your exhibit PNG above to preview Scene 3 with your real figure.");
   }
   return { errors, warnings, words, nums: hNums.size, ptype: ptype || "?", mode: vis.mode || "qualitative_shift" };
@@ -751,7 +752,8 @@ function buildStageFromSpec(spec) {
     theory: ["1 Cover", "2 Model", "3 Mechanism", "4 Results", "5 End"],
     quantitative: ["1 Cover", "2 Method", "3 Pattern", "4 Results", "5 End"],
   };
-  const labels = navMap[meta.paper_type] || navMap.quantitative;
+  const labels = [...(navMap[meta.paper_type] || navMap.quantitative)];
+  if ((spec.visual || {}).mode === "author_exhibit" && meta.paper_type !== "empirical") labels[2] = "3 Exhibit";
   document.querySelectorAll("#playerBar [data-jump]").forEach((btn, idx) => { if (labels[idx]) btn.textContent = labels[idx]; });
 }
 
@@ -772,9 +774,9 @@ function buildScene3(vis) {
 
   if (vis.mode === "author_exhibit") {
     const uri = uploadedExhibitUri || vis.image_data_uri || "";
-    const media = uri ? `<img id="spotlightImg" src="${uri}" />` : `<div class="exhibit-placeholder">Drop your exhibit PNG in the left panel to preview it live inside the JIE frame.</div>`;
     const hl = vis.highlight_box ? `<div id="exHlBox" class="exhibit-hl-box" style="left:${Number(vis.highlight_box.x)}%;top:${Number(vis.highlight_box.y)}%;width:${Number(vis.highlight_box.w)}%;height:${Number(vis.highlight_box.h)}%;"></div>` : "";
-    c.innerHTML = `<div class="exhibit-grid"><div class="exhibit-frame" id="exFrame"><div class="exhibit-bar"><span>${escHtml(vis.exhibit_label || "Central Exhibit")}</span><span class="exhibit-cap">${escHtml(vis.caption || "")}</span></div><div class="exhibit-img-wrap">${media}${hl}</div></div><div class="exhibit-side" id="exSide"><div class="exhibit-side-kicker">${escHtml(vis.takeaway_kicker || "What to Look For")}</div><div class="exhibit-side-title">${escHtml(vis.takeaway_title || "")}</div><div class="exhibit-side-body">${escHtml(vis.takeaway_body || "")}</div></div></div>`;
+    const media = uri ? `<div class="exhibit-zoom" id="exZoom"><img id="spotlightImg" src="${uri}" />${hl}</div>` : `<div class="exhibit-placeholder">Drop your exhibit PNG in the left panel to preview it live inside the JIE frame.</div>`;
+    c.innerHTML = `<div class="exhibit-grid"><div class="exhibit-frame" id="exFrame"><div class="exhibit-bar"><span>${escHtml(vis.exhibit_label || "Central Exhibit")}</span><span class="exhibit-cap">${escHtml(vis.caption || "")}</span></div><div class="exhibit-img-wrap">${media}</div></div><div class="exhibit-side" id="exSide"><div class="exhibit-side-kicker">${escHtml(vis.takeaway_kicker || "What to Look For")}</div><div class="exhibit-side-title">${escHtml(vis.takeaway_title || "")}</div><div class="exhibit-side-body">${escHtml(vis.takeaway_body || "")}</div></div></div>`;
     return;
   }
 
@@ -847,8 +849,8 @@ function setReelTime(t) {
     } else if (vis.mode === "author_exhibit") {
       const fE = easeOutCubic(prog(lt, 0.15, 0.75)), fr = document.getElementById("exFrame");
       if (fr) { fr.style.opacity = fE; fr.style.transform = `translateY(${(1 - fE) * 14}px)`; }
-      const img = document.getElementById("spotlightImg");
-      if (img) img.style.transform = `scale(${(1.0 + 0.03 * easeInOutCubic(prog(lt, 0.8, 5.5))).toFixed(4)})`;
+      const zoom = document.getElementById("exZoom");
+      if (zoom) zoom.style.transform = `scale(${(1.0 + 0.03 * easeInOutCubic(prog(lt, 0.8, 5.5))).toFixed(4)})`;
       const hl = document.getElementById("exHlBox"); if (hl) hl.style.opacity = easeOutCubic(prog(lt, 1.9, 0.65)).toFixed(3);
       const sE = easeOutCubic(prog(lt, 1.35, 0.8)), side = document.getElementById("exSide");
       if (side) { side.style.opacity = sE; side.style.transform = `translateY(${(1 - sE) * 16}px)`; }

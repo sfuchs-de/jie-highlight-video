@@ -70,11 +70,13 @@
         "takeaway_body": { "type": "string", "maxLength": 180 },
         "highlight_box": {
           "type": "object",
+          "description": "Optional olive-gold focus rectangle over the exhibit image, in percent (0-100) relative to the rendered image bounds.",
+          "required": ["x", "y", "w", "h"],
           "properties": {
-            "x": { "type": "number" },
-            "y": { "type": "number" },
-            "w": { "type": "number" },
-            "h": { "type": "number" }
+            "x": { "type": "number", "minimum": 0, "maximum": 100 },
+            "y": { "type": "number", "minimum": 0, "maximum": 100 },
+            "w": { "type": "number", "minimum": 1, "maximum": 100 },
+            "h": { "type": "number", "minimum": 1, "maximum": 100 }
           }
         },
         "nodes": {
@@ -158,12 +160,66 @@
     },
     "verification": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["sources", "contribution_coverage", "claims"],
       "properties": {
         "strict_draft_vocabulary": { "type": "boolean", "default": true },
-        "sources": { "type": "object" },
-        "contribution_coverage": { "type": "object" },
-        "claims": { "type": "array" }
+        "allow_jargon": { "type": "array", "items": { "type": "string" } },
+        "sources": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["path", "authority", "label"],
+            "properties": {
+              "path": { "type": "string", "description": "Relative path to .pdf (requires pdftotext) or .txt draft/abstract file." },
+              "authority": { "type": "string", "enum": ["accepted_manuscript", "published_jie_abstract", "working_paper"] },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "contribution_coverage": {
+          "type": "object",
+          "required": ["data", "theory", "empirics", "quantitative"],
+          "additionalProperties": false,
+          "properties": {
+            "data": { "$ref": "#/$defs/pillarEntry" },
+            "theory": { "$ref": "#/$defs/pillarEntry" },
+            "empirics": { "$ref": "#/$defs/pillarEntry" },
+            "quantitative": { "$ref": "#/$defs/pillarEntry" }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["scene", "rendered_claim", "numbers_used", "source_id", "verbatim_quotes"],
+            "properties": {
+              "scene": { "type": "string" },
+              "rendered_claim": { "type": "string" },
+              "numbers_used": { "type": "array", "items": { "type": "string" } },
+              "source_id": { "type": "string" },
+              "verbatim_quotes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "drift_note": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pillarEntry": {
+      "type": "object",
+      "required": ["highlighted_in_paper"],
+      "properties": {
+        "highlighted_in_paper": { "type": "boolean" },
+        "reason": { "type": "string", "description": "Required when highlighted_in_paper is false." },
+        "covered_in_scene": { "type": "string", "description": "Required when highlighted_in_paper is true." },
+        "summary": { "type": "string" },
+        "source_id": { "type": "string" },
+        "verbatim_quote": { "type": "string" },
+        "required_terms": { "type": "array", "items": { "type": "string" }, "description": "Exact on-screen terms verified to appear in Scenes 1-5." }
       }
     }
   }

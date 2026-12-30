@@ -13,7 +13,7 @@ Do not attempt to modify layout, colors, fonts, resolution, or duration — `scr
 - **Canvas & runtime:** `1920×1080`, `30 fps`, **`30.5s`**, silent-first, 5 scenes.
 - **Colors:** Paper white (`#FFFFFF`), JIE olive-gold (`#9E9018` / `#6E6410`), warm charcoal (`#181711`). No dark mode, no extra colors.
 - **Plain text + `==accent==` only:** Never include raw HTML tags (`<span>`, `<b>`, etc.) in `spec.json`. Wrap at most one short phrase per headline in `==...==` for olive-gold emphasis.
-- **Minimalism budgets:** At most **195 visible words** across all 5 scenes and at most **10 headline numbers** (zero unexplained econometric jargon or abbreviations like `OLS`, `2SLS`, `PPML`, `HS10`).
+- **Minimalism budgets:** At most **195 visible words** across all 5 scenes (per-scene targets: Scene 1 `≤ 28w`, each Scene 2 step `≤ 22w`, each Scene 4 item `≤ 28w`; Scene 4 `mark` strings `≤ 7` chars render at `64px`, longer marks automatically render at `46px` compact) and at most **10 headline numbers** (zero unexplained econometric jargon or abbreviations like `OLS`, `2SLS`, `PPML`, `GMM`, `CES`, `HS10`, `HS6`, `log points`).
 - **Draft-only wording:** Every content word on screen must appear verbatim in the paper's own draft body (`References` and working-paper disclaimers are automatically excluded by `verify`). Do not invent editorial buzzwords.
 
 ## Choose the Paper Type (`meta.paper_type`)
@@ -40,14 +40,14 @@ Do not attempt to modify layout, colors, fonts, resolution, or duration — `scr
    Audit which of the four pillars (`data`, `theory`, `empirics`, `quantitative`) the paper highlights as core contributions, and collect the exact DOI, authors, affiliations, main figure/table PNG (if any), and headline quantitative results.
 2. **Scaffold `spec.json`:**
    ```bash
-   python3 scripts/jie_reel.py init <paper-slug> --type empirical|theory|quantitative
+   python3 scripts/jie_reel.py init <paper-slug> --type empirical|theory|quantitative [--visual author_exhibit|mechanism_diagram|qualitative_shift]
    ```
-   Copy the paper PDF (or plain-text draft/abstract) and optional exhibit PNG into `work/<paper-slug>/`.
+   Copy the paper PDF (note: `.pdf` verification uses `pdftotext` from Poppler; a plain-text `.txt` abstract/draft works with zero extra tools) and optional exhibit PNG into `work/<paper-slug>/`.
 3. **Populate `work/<paper-slug>/spec.json`:**
-   - Follow `schema/spec.schema.json`.
-   - Use **only words from the paper's body text** (zero invented phrases).
-   - Anchor every pillar highlighted in the Abstract/Intro under `verification.contribution_coverage` (with a verbatim quote and `required_terms` that appear on screen).
-   - Anchor every headline claim and number under `verification.claims` with exact `verbatim_quotes` from the manuscript.
+   - Follow `schema/spec.schema.json` (which fully documents `verification.sources` with `authority` in `accepted_manuscript | published_jie_abstract | working_paper`, `contribution_coverage`, and `claims`).
+   - Use **only exact words from the paper's body text** (zero invented phrases; check singular/plural forms on step titles too).
+   - Anchor every pillar highlighted in the Abstract/Intro under `verification.contribution_coverage` (with a verbatim quote and exact `required_terms` that appear on screen).
+   - Anchor every headline claim and number under `verification.claims` with exact `verbatim_quotes` from the manuscript (split quotes around inline math if `pdftotext` garbles math symbols).
 4. **Run verification (must pass before previewing or submitting):**
    ```bash
    python3 scripts/jie_reel.py verify work/<paper-slug>/spec.json
@@ -63,4 +63,4 @@ Do not attempt to modify layout, colors, fonts, resolution, or duration — `scr
    ```bash
    python3 scripts/jie_reel.py bundle work/<paper-slug>/spec.json
    ```
-   This produces `work/<paper-slug>/<slug>_jie_submission.zip` containing `spec.json`, `verification_report.md`, `preview.html`, and (if applicable) `exhibit.png`. Send that zip (or `spec.json` + exhibit PNG) to the JIE Media Editor, who re-renders the final MP4 from the canonical locked JIE template.
+   This produces `work/<paper-slug>/<slug>_jie_submission.zip` containing `spec.json`, `verification_report.md`, `verification_report.json`, `preview.html`, and (if applicable) `exhibit.png`. Send that zip (or `spec.json` + exhibit PNG) to the JIE Media Editor, who can unzip and re-render cleanly with `python3 scripts/jie_reel.py build --from-bundle spec.json`.
