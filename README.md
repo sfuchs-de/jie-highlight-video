@@ -28,9 +28,9 @@ python3 scripts/jie_reel.py build --from-bundle spec.json
 
 ## Option 2: No Terminal / Web LLM Only (ChatGPT, Claude.ai, Gemini) + Browser Previewer
 
-1. Copy the prompt in [`PROMPT_FOR_WEB_LLM.md`](PROMPT_FOR_WEB_LLM.md) into ChatGPT, Claude.ai, or Gemini and attach your accepted paper PDF.
-2. Open the **Browser Previewer** at **[sfuchs-de.github.io/jie-highlight-video](https://sfuchs-de.github.io/jie-highlight-video/)** (or open `docs/index.html` locally — runs 100% in your browser, nothing is uploaded).
-3. Paste the generated `spec.json` (and optionally drop your main figure PNG for Scene 3).
+1. Open the **Browser Previewer** at **[sfuchs-de.github.io/jie-highlight-video](https://sfuchs-de.github.io/jie-highlight-video/)** (runs 100% in your browser; nothing is uploaded) and click **Copy Web AI Prompt** *(or copy [`PROMPT_FOR_WEB_LLM.md`](PROMPT_FOR_WEB_LLM.md))*.
+2. Paste the prompt into ChatGPT, Claude.ai, or Gemini and attach your accepted paper PDF.
+3. Paste the returned `spec.json` into the previewer (and optionally drop your main figure PNG for Scene 3).
 4. Watch the live 60fps preview in the exact locked JIE layout, check that all format checks show **VALID**, and click **Download Verified spec.json**.
 5. Send `spec.json` (and your exhibit PNG, if used) to the JIE Media Editor.
 
