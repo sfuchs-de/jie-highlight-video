@@ -53,11 +53,11 @@ Do not attempt to modify layout, colors, fonts, resolution, or duration — `scr
    python3 scripts/jie_reel.py verify work/<paper-slug>/spec.json
    ```
    Pass `--offline` if the DOI is not yet live or you have no network access. Fix every `[FAIL]` item until `VERIFICATION: PASS` (or `PASS_WITH_WARNINGS` with no unresolved factual drift).
-5. **Render browser preview (zero extra installs needed — Python stdlib only):**
+5. **Render and open the browser preview (zero extra installs needed — Python stdlib only):**
    ```bash
    python3 scripts/jie_reel.py build --html-only work/<paper-slug>/spec.json
    ```
-   Open `work/<paper-slug>/preview.html` in Chrome, Safari, or Firefox to inspect every scene.
+   Open `work/<paper-slug>/preview.html` automatically for the author (`open work/<paper-slug>/preview.html` on macOS, `xdg-open` on Linux, or `start` on Windows) when running interactively so they can watch the locked 30.5s JIE highlight immediately, and link the file path clearly in your reply.
    *(Optional: if Node 22+, Google Chrome, and `ffmpeg` are installed, drop `--html-only` to also render the `1920×1080` MP4 and QA frames.)*
 6. **Package the submission bundle for the JIE Media Editor:**
    ```bash

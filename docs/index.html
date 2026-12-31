@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JIE Research Highlight — Author Previewer & Validator</title>
+<title>JIE Research Highlight — Showcase & Preview</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -15,169 +15,126 @@
     overflow: hidden;
   }
 
-  /* App Shell */
-  .app {
-    display: grid;
-    grid-template-columns: 400px 1fr;
+  .page {
     width: 100vw;
     height: 100vh;
-  }
-
-  /* Left Control Rail */
-  .rail {
-    background: #FFFFFF;
-    border-right: 1px solid #DFDAC8;
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    overflow: hidden;
-  }
-  .rail-head {
-    padding: 18px 20px 14px;
-    border-bottom: 1px solid #EAE6D7;
     border-top: 4px solid #9E9018;
-  }
-  .rail-brand {
-    display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 6px;
-  }
-  .rail-brand-left { display: flex; align-items: center; gap: 9px; }
-  .rail-link {
-    font-size: 11px; font-weight: 600; color: #6E6410; text-decoration: none;
-    border-bottom: 1px solid #DDD6B8; padding-bottom: 1px;
-  }
-  .rail-link:hover { color: #181711; border-bottom-color: #181711; }
-  .rail-pill {
-    background: #9E9018; color: #181711; font-weight: 800; font-size: 11px;
-    letter-spacing: 0.05em; padding: 3px 7px; border-radius: 2px;
-  }
-  .rail-kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #6E6410;
-  }
-  .rail-title {
-    font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: #181711; margin-bottom: 4px;
-  }
-  .rail-sub {
-    font-size: 12px; line-height: 1.4; color: #5F5B4F;
-  }
-
-  .rail-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 14px 18px 18px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px 18px;
     gap: 12px;
   }
 
-  .sec-lbl {
-    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6410; margin-bottom: 6px;
-  }
-
-  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
-  .btn {
-    border: 1px solid #D8D3BE; background: #FAF8F2; color: #181711;
-    border-radius: 4px; padding: 6px 10px; font-size: 11.5px; font-weight: 600;
-    cursor: pointer; transition: background 0.15s;
-  }
-  .btn:hover { background: #F1EDE0; }
-  .btn.active { background: #9E9018; border-color: #9E9018; color: #181711; font-weight: 700; }
-  .btn.primary { background: #181711; border-color: #181711; color: #FFFFFF; font-weight: 700; width: 100%; padding: 9px 12px; font-size: 12.5px; }
-  .btn.primary:hover { background: #2D2B20; }
-  .btn.primary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  .prompt-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-  }
-  .prompt-btn {
-    border: 1px solid #CFC69E; background: #FAF8EE; color: #181711;
-    border-radius: 4px; padding: 8px 9px; text-align: left; cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  .prompt-btn:hover { background: #F3EED8; border-color: #9E9018; }
-  .prompt-btn.copied { background: #9E9018; border-color: #9E9018; color: #181711; }
-  .prompt-btn strong { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 2px; }
-  .prompt-btn span { display: block; font-size: 10.5px; color: #5F5B4F; line-height: 1.25; }
-  .prompt-btn.copied span { color: #262312; }
-  .prompt-note {
-    margin-top: 6px; font-size: 11px; line-height: 1.38; color: #5F5B4F;
-  }
-  .prompt-note.ok { color: #365218; font-weight: 600; }
-  .prompt-details {
-    margin-top: 5px; font-size: 11px; color: #6E6410;
-  }
-  .prompt-details summary { cursor: pointer; user-select: none; font-weight: 600; }
-  .prompt-preview {
-    margin-top: 6px; max-height: 130px; overflow-y: auto;
-    background: #FCFBF7; border: 1px solid #E5E1D0; border-radius: 4px;
-    padding: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px; line-height: 1.4; color: #3E3B31; white-space: pre-wrap;
-  }
-  .example-row {
-    display: flex; align-items: center; gap: 6px; margin-top: 7px; flex-wrap: wrap;
-  }
-  .example-lbl { font-size: 10.5px; color: #6B675A; font-weight: 600; }
-
-  .upload-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-  }
-  .drop-box {
-    border: 1.25px dashed #CFC9B4; background: #FCFBF7; border-radius: 4px;
-    padding: 8px 10px; text-align: center; font-size: 11px; color: #575449;
-    cursor: pointer;
-  }
-  .drop-box:hover { border-color: #9E9018; background: #FAF7EC; }
-  .drop-box strong { display: block; color: #181711; font-size: 11.5px; margin-bottom: 2px; }
-  .drop-box input { display: none; }
-
-  .checks {
-    border: 1px solid #E5E1D0; background: #FAF8F2; border-radius: 4px;
-    padding: 9px 11px; font-size: 11.5px; display: flex; flex-direction: column; gap: 5px;
-  }
-  .chk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .badge {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 3px;
-  }
-  .badge.ok { background: #E9F0DF; color: #365218; }
-  .badge.warn { background: #F5EED2; color: #6E6410; }
-  .badge.err { background: #F7E2DF; color: #8C2B1E; }
-  .err-list {
-    font-size: 11px; line-height: 1.38; color: #8C2B1E;
-    padding-top: 5px; border-top: 1px solid #E8E3D3;
-  }
-
-  textarea#specInput {
+  /* Quiet Header */
+  .topbar {
     width: 100%;
-    min-height: 220px;
-    flex: 1;
+    max-width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-pill {
+    background: #9E9018;
+    color: #181711;
+    font-weight: 800;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    padding: 3.5px 8px;
+    border-radius: 2px;
+  }
+  .brand-title {
+    font-family: Georgia, "Charter", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #181711;
+  }
+  .brand-meta {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
-    line-height: 1.45;
-    padding: 9px 10px;
-    border: 1px solid #D8D3BE;
-    border-radius: 4px;
-    background: #FCFBF8;
-    color: #181711;
-    resize: vertical;
+    color: #6E6410;
+    background: #ECE7D4;
+    padding: 2.5px 8px;
+    border-radius: 99px;
+    font-weight: 600;
   }
 
-  /* Right Stage Area */
-  .main {
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .tabs {
+    display: inline-flex;
+    background: #EAE6D8;
+    border: 1px solid #DDD7C3;
+    border-radius: 99px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: #545044;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab:hover { color: #181711; }
+  .tab.active {
+    background: #FFFFFF;
+    color: #181711;
+    box-shadow: 0 1px 4px rgba(24, 23, 17, 0.1);
+  }
+  .gh-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6E6410;
+    text-decoration: none;
+    border-bottom: 1px solid #D5CEB0;
+    padding-bottom: 1px;
+    white-space: nowrap;
+  }
+  .gh-link:hover { color: #181711; border-bottom-color: #181711; }
+
+  /* Center Video Stage */
+  .stage-zone {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1180px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px 24px 76px;
+    gap: 12px;
+  }
+  #stageFrame {
     position: relative;
     overflow: hidden;
-    background: #EAE7DD;
+    background: #FFFFFF;
+    box-shadow: 0 18px 48px rgba(24, 23, 17, 0.13), 0 1px 3px rgba(24, 23, 17, 0.08);
+    border-radius: 2px;
+    flex-shrink: 0;
   }
   #stageWrap {
-    position: relative; width: 1920px; height: 1080px;
-    transform-origin: center center; overflow: hidden;
+    position: absolute;
+    top: 0; left: 0;
+    width: 1920px; height: 1080px;
+    transform-origin: top left;
+    overflow: hidden;
     background: #FFFFFF;
-    box-shadow: 0 20px 56px rgba(24, 23, 17, 0.14);
-    flex-shrink: 0;
   }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #FFFFFF; }
   #leftSpine { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #9E9018; z-index: 25; }
@@ -283,202 +240,466 @@
 
   /* Player Controls Bar */
   #playerBar {
-    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-    max-width: calc(100% - 24px);
     background: rgba(255, 255, 255, 0.96);
-    border: 1px solid #D8D3BE; box-shadow: 0 8px 24px rgba(24, 23, 17, 0.11);
-    padding: 7px 14px; border-radius: 99px;
-    display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 7px;
-    z-index: 50; font-size: 11.5px; color: #181711; white-space: nowrap;
+    border: 1px solid #DDD8C5;
+    box-shadow: 0 4px 16px rgba(24, 23, 17, 0.07);
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #181711;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
-  #playerBar button { background: #9E9018; color: #181711; border: none; border-radius: 99px; padding: 5px 12px; font-weight: 700; cursor: pointer; font-size: 11.5px; flex-shrink: 0; }
-  #playerBar button.sec { background: #F4F1E6; color: #3E3B31; border: 1px solid #E0DBC7; padding: 4px 9px; font-weight: 600; flex-shrink: 0; }
-  #scrub { width: 120px; accent-color: #9E9018; flex-shrink: 0; }
+  #playerBar button {
+    background: #9E9018; color: #181711; border: none; border-radius: 99px;
+    padding: 5px 13px; font-weight: 700; cursor: pointer; font-size: 11.5px; flex-shrink: 0;
+  }
+  #playerBar button.sec {
+    background: #F4F1E6; color: #3E3B31; border: 1px solid #E0DBC7;
+    padding: 4px 10px; font-weight: 600; flex-shrink: 0;
+  }
+  #playerBar button.sec:hover { background: #EAE5D3; }
+  #scrub { width: 140px; accent-color: #9E9018; flex-shrink: 0; }
+
+  /* Bottom Calm Action Strip */
+  .footer-card {
+    width: 100%;
+    max-width: 1180px;
+    background: #FFFFFF;
+    border: 1px solid #E0DBC8;
+    border-left: 4px solid #9E9018;
+    border-radius: 4px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-shrink: 0;
+  }
+  .footer-text {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #464338;
+  }
+  .footer-text strong { color: #181711; }
+  .footer-text code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.8px;
+    background: #F6F3E8;
+    color: #5C530D;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+  }
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .btn-dark {
+    background: #181711;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 15px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-dark:hover { background: #302D22; }
+  .btn-dark.copied { background: #9E9018; color: #181711; }
+  .btn-dark:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-soft {
+    background: #FAF8F2;
+    color: #181711;
+    border: 1px solid #D7D1BC;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-soft:hover { background: #F1EDE0; }
+  .link-btn {
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6E6410;
+    border-bottom: 1px solid #D7CFAF;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .link-btn:hover { color: #181711; border-bottom-color: #181711; }
+
+  .custom-badge {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: #E9F0DF;
+    color: #365218;
+    margin-right: 6px;
+  }
+
+  /* Minimal Modal Overlay (only shown on click or JSON drop) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 23, 17, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 88vh;
+    background: #FFFFFF;
+    border-top: 4px solid #9E9018;
+    border-radius: 5px;
+    box-shadow: 0 24px 64px rgba(24, 23, 17, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 16px 20px 13px;
+    border-bottom: 1px solid #EAE6D7;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-title {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #181711;
+    margin-bottom: 3px;
+  }
+  .modal-sub { font-size: 12px; color: #5F5B4F; line-height: 1.4; }
+  .modal-close {
+    background: none; border: none; font-size: 20px; line-height: 1;
+    color: #6B675A; cursor: pointer; padding: 2px 6px;
+  }
+  .modal-close:hover { color: #181711; }
+
+  .modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-box {
+    border: 1px solid #E5E1D0;
+    background: #FAF8F2;
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .step-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #6E6410;
+    margin-bottom: 4px;
+  }
+  .step-desc { font-size: 12px; color: #4A473C; line-height: 1.4; }
+  .file-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .drop-box {
+    border: 1.25px dashed #CFC9B4; background: #FFFFFF; border-radius: 4px;
+    padding: 9px 10px; text-align: center; font-size: 11px; color: #575449;
+    cursor: pointer;
+  }
+  .drop-box:hover { border-color: #9E9018; background: #FAF7EC; }
+  .drop-box strong { display: block; color: #181711; font-size: 11.5px; margin-bottom: 2px; }
+  .drop-box input { display: none; }
+
+  textarea#specInput {
+    width: 100%;
+    height: 150px;
+    margin-top: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.42;
+    padding: 9px 10px;
+    border: 1px solid #D8D3BE;
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: #181711;
+    resize: vertical;
+  }
+  .checks {
+    border: 1px solid #E5E1D0; background: #FAF8F2; border-radius: 4px;
+    padding: 9px 12px; font-size: 11.5px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .chk-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 3px;
+  }
+  .badge.ok { background: #E9F0DF; color: #365218; }
+  .badge.warn { background: #F5EED2; color: #6E6410; }
+  .badge.err { background: #F7E2DF; color: #8C2B1E; }
+  .err-list { font-size: 11px; line-height: 1.4; color: #8C2B1E; padding-top: 5px; border-top: 1px solid #E8E3D3; }
+  .prompt-details { margin-top: 7px; font-size: 11px; color: #6E6410; }
+  .prompt-details summary { cursor: pointer; font-weight: 600; }
+  .prompt-preview {
+    margin-top: 6px; max-height: 110px; overflow-y: auto;
+    background: #FFFFFF; border: 1px solid #E5E1D0; border-radius: 4px;
+    padding: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px; line-height: 1.4; color: #3E3B31; white-space: pre-wrap;
+  }
+  .modal-foot {
+    padding: 12px 20px;
+    border-top: 1px solid #EAE6D7;
+    background: #FAF8F2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="rail">
-    <div class="rail-head">
-      <div class="rail-brand">
-        <div class="rail-brand-left">
-          <span class="rail-pill">JIE</span>
-          <span class="rail-kicker">Author Previewer</span>
-        </div>
-        <a class="rail-link" href="https://github.com/sfuchs-de/jie-highlight-video" target="_blank" rel="noopener">GitHub repo &rarr;</a>
-      </div>
-      <div class="rail-title">Research Highlight Studio</div>
-      <div class="rail-sub">Generate a locked 30.5s JIE highlight with your AI tool, preview it locally here, and download <code>spec.json</code>. Nothing is uploaded.</div>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pill">JIE</span>
+      <span class="brand-title">Research Highlight</span>
+      <span class="brand-meta">30.5s &middot; 1920&times;1080</span>
     </div>
-
-    <div class="rail-body">
-      <div>
-        <div class="sec-lbl">1. Generate With Your AI (1-Click Prompt)</div>
-        <div class="prompt-grid">
-          <button class="prompt-btn" id="copyWebPrompt" type="button">
-            <strong>Copy Web AI Prompt</strong>
-            <span>ChatGPT &middot; Claude &middot; Gemini</span>
-          </button>
-          <button class="prompt-btn" id="copyAgentPrompt" type="button">
-            <strong>Copy Agent Prompt</strong>
-            <span>Claude Code &middot; Codex &middot; Cursor</span>
-          </button>
-        </div>
-        <div class="prompt-note" id="promptStatus">Copy a prompt, attach your paper PDF, then paste the returned JSON below.</div>
-        <details class="prompt-details">
-          <summary>View prompt text</summary>
-          <pre class="prompt-preview" id="promptPreviewBox"></pre>
-        </details>
+    <div class="top-right">
+      <div class="tabs" role="tablist" aria-label="Paper type examples">
+        <button class="tab active" data-example="quantitative" type="button">Quantitative</button>
+        <button class="tab" data-example="theory" type="button">Theory</button>
+        <button class="tab" data-example="empirical" type="button">Empirical</button>
       </div>
-
-      <div>
-        <div class="sec-lbl">2. Load Files or Example</div>
-        <div class="upload-grid">
-          <label class="drop-box">
-            <strong>Load spec.json</strong>
-            <span>Click to choose</span>
-            <input type="file" id="specFile" accept=".json,application/json" />
-          </label>
-          <label class="drop-box">
-            <strong>Load exhibit PNG</strong>
-            <span id="imgStatus">Optional (Scene 3)</span>
-            <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp" />
-          </label>
-        </div>
-        <div class="example-row">
-          <span class="example-lbl">Examples:</span>
-          <button class="btn active" data-example="quantitative">Quantitative</button>
-          <button class="btn" data-example="theory">Theory</button>
-          <button class="btn" data-example="empirical">Empirical</button>
-        </div>
-      </div>
-
-      <div>
-        <div class="sec-lbl">3. Locked Format Checks</div>
-        <div class="checks" id="checkPanel"></div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; flex:1; min-height:190px;">
-        <div class="sec-lbl">4. Live spec.json Editor (use ==phrase== for olive accent)</div>
-        <textarea id="specInput" spellcheck="false"></textarea>
-      </div>
-
-      <button class="btn primary" id="downloadBtn">Download Verified spec.json</button>
+      <a class="gh-link" href="https://github.com/sfuchs-de/jie-highlight-video" target="_blank" rel="noopener">GitHub &rarr;</a>
     </div>
-  </aside>
+  </header>
 
-  <main class="main" id="mainArea">
-    <div id="stageWrap">
-      <div id="stage">
-        <div id="leftSpine"></div>
-        <div id="topChrome">
-          <div class="brand-row">
-            <div class="brand-mark">JIE</div>
-            <div class="brand-name">Journal of International Economics</div>
+  <main class="stage-zone" id="stageZone">
+    <div id="stageFrame">
+      <div id="stageWrap">
+        <div id="stage">
+          <div id="leftSpine"></div>
+          <div id="topChrome">
+            <div class="brand-row">
+              <div class="brand-mark">JIE</div>
+              <div class="brand-name">Journal of International Economics</div>
+            </div>
+            <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
           </div>
-          <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
-        </div>
 
-        <section id="scene1" class="scene">
-          <div class="s1-split">
-            <div class="s1-cover" id="s1Cover">
-              <div>
-                <div class="s1-journal">Journal of<span class="caps">INTERNATIONAL</span><span class="caps">ECONOMICS</span></div>
-                <div class="s1-rule-dark"></div>
-                <div class="s1-tag">Research Highlight</div>
+          <section id="scene1" class="scene">
+            <div class="s1-split">
+              <div class="s1-cover" id="s1Cover">
+                <div>
+                  <div class="s1-journal">Journal of<span class="caps">INTERNATIONAL</span><span class="caps">ECONOMICS</span></div>
+                  <div class="s1-rule-dark"></div>
+                  <div class="s1-tag">Research Highlight</div>
+                </div>
+                <div class="s1-cover-foot">
+                  <div id="s1CoverDoi"></div>
+                  <div>ISSN 0022-1996</div>
+                </div>
               </div>
-              <div class="s1-cover-foot">
-                <div id="s1CoverDoi"></div>
-                <div>ISSN 0022-1996</div>
-              </div>
-            </div>
-            <div class="s1-page">
-              <div class="kicker" id="s1Kicker"></div>
-              <h1 class="s1-title" id="s1Title"></h1>
-              <div class="s1-byline" id="s1Byline">
-                <div class="s1-authors-page" id="s1Authors"></div>
-                <div class="s1-affil-page" id="s1Affil"></div>
-              </div>
-              <div class="s1-divider" id="s1Divider"></div>
-              <div class="s1-question" id="s1Question"></div>
-              <div class="s1-meta-strip" id="s1MetaStrip"></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="scene2" class="scene">
-          <div class="s2-wrap">
-            <div class="s2-head">
-              <div class="kicker" id="s2Kicker"></div>
-              <h2 class="scene-h1" id="s2Headline"></h2>
-            </div>
-            <div class="s2-steps" id="s2Steps"></div>
-            <div style="height:24px"></div>
-          </div>
-        </section>
-
-        <section id="scene3" class="scene">
-          <div class="s3-wrap">
-            <div class="s3-head">
-              <div class="kicker" id="s3Kicker"></div>
-              <h2 class="scene-h1" id="s3Headline"></h2>
-            </div>
-            <div class="s3-canvas" id="s3Canvas"></div>
-          </div>
-        </section>
-
-        <section id="scene4" class="scene">
-          <div class="s4-wrap">
-            <div class="s4-head">
-              <div class="kicker" id="s4Kicker"></div>
-              <h2 class="scene-h1" id="s4Headline"></h2>
-            </div>
-            <div class="s4-grid" id="s4Grid"></div>
-            <div style="height:16px"></div>
-          </div>
-        </section>
-
-        <section id="scene5" class="scene">
-          <div class="s5-split">
-            <div class="s5-left" id="s5Left">
-              <div class="kicker">Takeaway</div>
-              <h2 class="s5-thesis" id="s5Thesis"></h2>
-              <p class="s5-sub" id="s5Sub"></p>
-              <div class="doi-strip" id="s5Doi"></div>
-            </div>
-            <div class="s5-cover" id="s5Cover">
-              <div>
-                <div class="s1-journal">Journal of<span class="caps">INTERNATIONAL</span><span class="caps">ECONOMICS</span></div>
-                <div class="s1-rule-dark"></div>
-                <div class="s5-cover-title" id="s5CoverTitle"></div>
-                <div class="s5-cover-authors" id="s5CoverAuthors"></div>
-              </div>
-              <div class="s1-cover-foot">
-                <div id="s5CoverDoi"></div>
-                <div>X &middot; Bluesky &middot; LinkedIn &middot; @JIntlEcon</div>
+              <div class="s1-page">
+                <div class="kicker" id="s1Kicker"></div>
+                <h1 class="s1-title" id="s1Title"></h1>
+                <div class="s1-byline" id="s1Byline">
+                  <div class="s1-authors-page" id="s1Authors"></div>
+                  <div class="s1-affil-page" id="s1Affil"></div>
+                </div>
+                <div class="s1-divider" id="s1Divider"></div>
+                <div class="s1-question" id="s1Question"></div>
+                <div class="s1-meta-strip" id="s1MetaStrip"></div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <div id="footnote">
-          <span id="footLeft"></span>
-          <span id="footRight" class="foot-right"></span>
+          <section id="scene2" class="scene">
+            <div class="s2-wrap">
+              <div class="s2-head">
+                <div class="kicker" id="s2Kicker"></div>
+                <h2 class="scene-h1" id="s2Headline"></h2>
+              </div>
+              <div class="s2-steps" id="s2Steps"></div>
+              <div style="height:24px"></div>
+            </div>
+          </section>
+
+          <section id="scene3" class="scene">
+            <div class="s3-wrap">
+              <div class="s3-head">
+                <div class="kicker" id="s3Kicker"></div>
+                <h2 class="scene-h1" id="s3Headline"></h2>
+              </div>
+              <div class="s3-canvas" id="s3Canvas"></div>
+            </div>
+          </section>
+
+          <section id="scene4" class="scene">
+            <div class="s4-wrap">
+              <div class="s4-head">
+                <div class="kicker" id="s4Kicker"></div>
+                <h2 class="scene-h1" id="s4Headline"></h2>
+              </div>
+              <div class="s4-grid" id="s4Grid"></div>
+              <div style="height:16px"></div>
+            </div>
+          </section>
+
+          <section id="scene5" class="scene">
+            <div class="s5-split">
+              <div class="s5-left" id="s5Left">
+                <div class="kicker">Takeaway</div>
+                <h2 class="s5-thesis" id="s5Thesis"></h2>
+                <p class="s5-sub" id="s5Sub"></p>
+                <div class="doi-strip" id="s5Doi"></div>
+              </div>
+              <div class="s5-cover" id="s5Cover">
+                <div>
+                  <div class="s1-journal">Journal of<span class="caps">INTERNATIONAL</span><span class="caps">ECONOMICS</span></div>
+                  <div class="s1-rule-dark"></div>
+                  <div class="s5-cover-title" id="s5CoverTitle"></div>
+                  <div class="s5-cover-authors" id="s5CoverAuthors"></div>
+                </div>
+                <div class="s1-cover-foot">
+                  <div id="s5CoverDoi"></div>
+                  <div>X &middot; Bluesky &middot; LinkedIn &middot; @JIntlEcon</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div id="footnote">
+            <span id="footLeft"></span>
+            <span id="footRight" class="foot-right"></span>
+          </div>
         </div>
       </div>
     </div>
 
     <div id="playerBar">
-      <button id="playBtn">Pause</button>
+      <button id="playBtn" type="button">Pause</button>
       <input id="scrub" type="range" min="0" max="30.5" step="0.0333" value="0" />
       <span id="timeReadout" class="mono tnum">00.0s / 30.5s</span>
-      <button class="sec" data-jump="2.8">1 Cover</button>
-      <button class="sec" data-jump="9.8">2 Method</button>
-      <button class="sec" data-jump="16.8">3 Evidence</button>
-      <button class="sec" data-jump="23.4">4 Results</button>
-      <button class="sec" data-jump="28.0">5 End</button>
+      <button class="sec" data-jump="2.8" type="button">1 Cover</button>
+      <button class="sec" data-jump="9.8" type="button">2 Method</button>
+      <button class="sec" data-jump="16.8" type="button">3 Pattern</button>
+      <button class="sec" data-jump="23.4" type="button">4 Results</button>
+      <button class="sec" data-jump="28.0" type="button">5 End</button>
     </div>
   </main>
+
+  <!-- Default calm footer strip -->
+  <footer class="footer-card" id="defaultFooter">
+    <div class="footer-text">
+      <strong>Create one for your accepted paper:</strong> Point your AI assistant (Claude Code, Codex, Cursor, Antigravity) at
+      <code>github.com/sfuchs-de/jie-highlight-video</code> with your paper PDF &mdash; it generates, verifies, and opens the preview automatically.
+    </div>
+    <div class="footer-actions">
+      <button class="btn-dark" id="copyAgentBtn" type="button">Copy AI instruction</button>
+      <button class="link-btn" id="openModalBtn" type="button">Using ChatGPT / Claude in a browser?</button>
+    </div>
+  </footer>
+
+  <!-- Shown only when previewing an author's custom spec.json -->
+  <footer class="footer-card hidden" id="customFooter">
+    <div class="footer-text">
+      <span class="custom-badge" id="customStatusBadge">VALID</span>
+      <strong id="customTitle">Your Paper</strong>
+      <span id="customMeta" style="color:#5F5B4F; margin-left:6px;"></span>
+    </div>
+    <div class="footer-actions">
+      <button class="btn-soft" id="editCustomBtn" type="button">Edit / Replace</button>
+      <button class="btn-dark" id="downloadMainBtn" type="button">Download Verified spec.json</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Optional Browser-LLM Preview Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="modalTitle">Preview a ChatGPT / Claude Highlight</div>
+        <div class="modal-sub">Everything runs locally in your browser &mdash; neither your PDF nor your JSON is uploaded.</div>
+      </div>
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="step-box">
+        <div class="step-row">
+          <div>
+            <div class="step-title">Step 1 &middot; Generate with ChatGPT, Claude.ai, or Gemini</div>
+            <div class="step-desc" id="webPromptNote">Copy the JIE prompt, attach your accepted paper PDF, and run it.</div>
+          </div>
+          <button class="btn-dark" id="copyWebPrompt" type="button">Copy Web AI Prompt</button>
+        </div>
+        <details class="prompt-details" id="promptDetails">
+          <summary>View prompt text</summary>
+          <pre class="prompt-preview" id="promptPreviewBox"></pre>
+        </details>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">Step 2 &middot; Load or paste the returned spec.json</div>
+        <div class="file-row">
+          <label class="drop-box">
+            <strong>Load spec.json</strong>
+            <span id="specFileStatus">Click to choose file</span>
+            <input type="file" id="specFile" accept=".json,application/json" />
+          </label>
+          <label class="drop-box">
+            <strong>Load exhibit PNG</strong>
+            <span id="imgStatus">Optional (Scene 3 figure/table)</span>
+            <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp" />
+          </label>
+        </div>
+        <textarea id="specInput" spellcheck="false" placeholder="Or paste the JSON output from ChatGPT, Claude, or Gemini here..."></textarea>
+      </div>
+
+      <div class="checks" id="checkPanel"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-soft" id="cancelModalBtn" type="button">Close</button>
+      <button class="btn-soft" id="downloadBtn" type="button">Download spec.json</button>
+      <button class="btn-dark" id="applyPreviewBtn" type="button">Preview on Stage</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -488,7 +709,7 @@ const FORBIDDEN_TOP = new Set(["timings", "css", "style", "colors", "palette", "
 const FORBIDDEN_META = new Set(["duration_s", "fps", "width", "height", "css", "colors", "palette", "theme"]);
 const RAW_HTML_RE = /<\/?[A-Za-z][A-Za-z0-9]*(?:\s[^>]*)?\/?>/;
 
-const AGENT_PROMPT = `Follow the instructions in SKILL.md at https://github.com/sfuchs-de/jie-highlight-video to create a 30.5-second JIE Research Highlight for my accepted paper paper.pdf (highlighting figure1.png as the main exhibit, if applicable). Run scripts/jie_reel.py verify until it passes with zero errors, build preview.html, and package the submission zip with scripts/jie_reel.py bundle.`;
+const AGENT_PROMPT = `Follow the instructions in SKILL.md at https://github.com/sfuchs-de/jie-highlight-video to create a 30.5-second JIE Research Highlight for my accepted paper paper.pdf (highlighting figure1.png as the main exhibit, if applicable). Verify it, open preview.html so I can review it, and package the submission zip.`;
 
 const WEB_LLM_PROMPT = `Create a content-only spec.json for a 30.5-second minimalist Journal of International Economics (JIE) Research Highlight video based strictly on my attached paper.
 
@@ -717,7 +938,7 @@ const EXAMPLES = {
       image_path: "figure1.png",
       takeaway_kicker: "Key Pattern",
       takeaway_title: "Near-complete pass-through",
-      takeaway_body: "Drop your own Figure 1 PNG in the left panel to preview it live inside the locked JIE frame."
+      takeaway_body: "Load your Figure 1 PNG via the browser preview modal to see it framed here."
     },
     findings: {
       kicker: "Empirical Findings",
@@ -736,6 +957,9 @@ const EXAMPLES = {
 };
 
 let currentSpec = structuredClone(EXAMPLES.quantitative);
+let draftSpec = null;
+let draftValidation = null;
+let isCustomMode = false;
 let uploadedExhibitUri = null;
 let playing = true, curT = 2.8, lastTs = performance.now();
 
@@ -753,10 +977,32 @@ function sceneAlpha(t, start, end, fadeIn = 0.5, fadeOut = 0.45) {
   return Math.min(fadeIn > 0 ? easeOutCubic(prog(t, start, fadeIn)) : 1, fadeOut > 0 ? 1 - easeInOutCubic(prog(t, end - fadeOut, fadeOut)) : 1);
 }
 
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("copy failed"));
+    } catch (e) {
+      document.body.removeChild(ta);
+      reject(e);
+    }
+  });
+}
+
 function validateSpecClient(spec) {
   const errors = [];
   const warnings = [];
-  if (!spec || typeof spec !== "object") return { errors: ["Invalid JSON object"], warnings, words: 0, nums: 0 };
+  if (!spec || typeof spec !== "object") return { errors: ["Invalid JSON object"], warnings, words: 0, nums: 0, ptype: "?", mode: "?" };
 
   for (const k of Object.keys(spec)) {
     if (FORBIDDEN_TOP.has(k)) errors.push(`Forbidden key '${k}': JIE layout/colors/timing are locked.`);
@@ -818,29 +1064,41 @@ function validateSpecClient(spec) {
   }
   if (hNums.size > 10) errors.push(`Headline numbers (${hNums.size}) exceeds limit of 10.`);
   if (vis.mode === "author_exhibit" && !uploadedExhibitUri && !vis.image_data_uri) {
-    warnings.push("Drop your exhibit PNG above to preview Scene 3 with your real figure.");
+    warnings.push("Optional: load your exhibit PNG above to preview Scene 3 with your figure.");
   }
   return { errors, warnings, words, nums: hNums.size, ptype: ptype || "?", mode: vis.mode || "qualitative_shift" };
 }
 
-function renderChecks(res) {
+function renderModalChecks(res, empty = false) {
   const panel = document.getElementById("checkPanel");
-  const wBadge = res.words <= 195 ? "ok" : "err";
-  const nBadge = res.nums <= 10 ? "ok" : "err";
-  const fBadge = res.errors.length === 0 ? "ok" : "err";
+  if (empty) {
+    panel.innerHTML = `<div class="chk-line"><span style="color:#5F5B4F;">Paste or load a <code>spec.json</code> above to check JIE formatting.</span><span class="badge warn">WAITING</span></div>`;
+    document.getElementById("downloadBtn").disabled = true;
+    document.getElementById("applyPreviewBtn").disabled = true;
+    return;
+  }
+  const ok = res.errors.length === 0;
   let html = `
-    <div class="chk-row"><span>Locked Format (30.5s · 1080p · JIE)</span><span class="badge ${fBadge}">${res.errors.length === 0 ? "VALID" : "ERROR"}</span></div>
-    <div class="chk-row"><span>Paper Flow / Scene 3 Mode</span><span class="badge ok">${escHtml(res.ptype)} / ${escHtml(res.mode)}</span></div>
-    <div class="chk-row"><span>Visible Word Budget</span><span class="badge ${wBadge}">${res.words} / 195</span></div>
-    <div class="chk-row"><span>Headline Numbers</span><span class="badge ${nBadge}">${res.nums} / 10</span></div>
+    <div class="chk-line">
+      <span>Locked JIE Format (30.5s &middot; ${escHtml(res.ptype)} / ${escHtml(res.mode)})</span>
+      <span class="badge ${ok ? "ok" : "err"}">${ok ? "VALID" : "ERROR"}</span>
+    </div>
+    <div class="chk-line">
+      <span>Budgets</span>
+      <span>
+        <span class="badge ${res.words <= 195 ? "ok" : "err"}">${res.words} / 195 words</span>
+        <span class="badge ${res.nums <= 10 ? "ok" : "err"}" style="margin-left:4px;">${res.nums} / 10 numbers</span>
+      </span>
+    </div>
   `;
   if (res.errors.length) {
-    html += `<div class="err-list">${res.errors.map(e => `• ${escHtml(e)}`).join("<br>")}</div>`;
+    html += `<div class="err-list">${res.errors.map(e => `&bull; ${escHtml(e)}`).join("<br>")}</div>`;
   } else if (res.warnings.length) {
-    html += `<div class="err-list" style="color:#6E6410;">${res.warnings.map(w => `• ${escHtml(w)}`).join("<br>")}</div>`;
+    html += `<div class="err-list" style="color:#6E6410;">${res.warnings.map(w => `&bull; ${escHtml(w)}`).join("<br>")}</div>`;
   }
   panel.innerHTML = html;
-  document.getElementById("downloadBtn").disabled = res.errors.length > 0;
+  document.getElementById("downloadBtn").disabled = !ok;
+  document.getElementById("applyPreviewBtn").disabled = !ok;
 }
 
 function buildStageFromSpec(spec) {
@@ -917,7 +1175,7 @@ function buildScene3(vis) {
   if (vis.mode === "author_exhibit") {
     const uri = uploadedExhibitUri || vis.image_data_uri || "";
     const hl = vis.highlight_box ? `<div id="exHlBox" class="exhibit-hl-box" style="left:${Number(vis.highlight_box.x)}%;top:${Number(vis.highlight_box.y)}%;width:${Number(vis.highlight_box.w)}%;height:${Number(vis.highlight_box.h)}%;"></div>` : "";
-    const media = uri ? `<div class="exhibit-zoom" id="exZoom"><img id="spotlightImg" src="${uri}" />${hl}</div>` : `<div class="exhibit-placeholder">Drop your exhibit PNG in the left panel to preview it live inside the JIE frame.</div>`;
+    const media = uri ? `<div class="exhibit-zoom" id="exZoom"><img id="spotlightImg" src="${uri}" />${hl}</div>` : `<div class="exhibit-placeholder">Author's chosen Figure or Table PNG appears here inside the locked JIE frame.</div>`;
     c.innerHTML = `<div class="exhibit-grid"><div class="exhibit-frame" id="exFrame"><div class="exhibit-bar"><span>${escHtml(vis.exhibit_label || "Central Exhibit")}</span><span class="exhibit-cap">${escHtml(vis.caption || "")}</span></div><div class="exhibit-img-wrap">${media}</div></div><div class="exhibit-side" id="exSide"><div class="exhibit-side-kicker">${escHtml(vis.takeaway_kicker || "What to Look For")}</div><div class="exhibit-side-title">${escHtml(vis.takeaway_title || "")}</div><div class="exhibit-side-body">${escHtml(vis.takeaway_body || "")}</div></div></div>`;
     return;
   }
@@ -1032,128 +1290,195 @@ function setReelTime(t) {
 
 window.__setReelTime = (t) => { curT = clamp(t, 0, LOCKED_DURATION); const sb = document.getElementById("scrub"); if (sb) sb.value = String(curT); setReelTime(curT); };
 
-function applySpec(spec, updateTextarea = true) {
+function fitStage() {
+  const zone = document.getElementById("stageZone");
+  const playerH = document.getElementById("playerBar").offsetHeight + 14;
+  const availW = Math.max(320, zone.clientWidth);
+  const availH = Math.max(180, zone.clientHeight - playerH);
+  const scale = Math.min(availW / 1920, availH / 1080);
+  const frame = document.getElementById("stageFrame");
+  frame.style.width = `${Math.floor(1920 * scale)}px`;
+  frame.style.height = `${Math.floor(1080 * scale)}px`;
+  document.getElementById("stageWrap").style.transform = `scale(${scale})`;
+}
+
+function setStageSpec(spec, custom = false, validation = null) {
   currentSpec = spec;
-  if (updateTextarea) document.getElementById("specInput").value = JSON.stringify(spec, null, 2);
-  renderChecks(validateSpecClient(spec));
+  isCustomMode = custom;
   buildStageFromSpec(spec);
   setReelTime(curT);
-}
-
-function fitStage() {
-  const main = document.getElementById("mainArea");
-  const w = main.clientWidth - 40, h = main.clientHeight - 96;
-  document.getElementById("stageWrap").style.transform = `scale(${Math.max(0.15, Math.min(w / 1920, h / 1080))})`;
-}
-
-function copyTextToClipboard(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text);
+  document.getElementById("defaultFooter").classList.toggle("hidden", custom);
+  document.getElementById("customFooter").classList.toggle("hidden", !custom);
+  if (custom) {
+    document.querySelectorAll("[data-example]").forEach(b => b.classList.remove("active"));
+    const v = validation || validateSpecClient(spec);
+    document.getElementById("customTitle").textContent = spec.meta?.short_title || spec.meta?.slug || "Your Paper";
+    document.getElementById("customMeta").textContent = `${v.ptype} · ${v.words}/195 words · ${v.nums}/10 numbers`;
   }
-  return new Promise((resolve, reject) => {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      ok ? resolve() : reject(new Error("copy failed"));
-    } catch (e) {
-      document.body.removeChild(ta);
-      reject(e);
-    }
-  });
+  fitStage();
 }
 
-const promptPreviewBox = document.getElementById("promptPreviewBox");
-const promptStatus = document.getElementById("promptStatus");
-promptPreviewBox.textContent = WEB_LLM_PROMPT;
-let copyResetTimer = null;
-
-function wireCopyButton(btnId, text, statusMsg) {
-  const btn = document.getElementById(btnId);
-  btn.addEventListener("click", () => {
-    promptPreviewBox.textContent = text;
-    copyTextToClipboard(text).then(() => {
-      document.querySelectorAll(".prompt-btn").forEach(b => b.classList.remove("copied"));
-      btn.classList.add("copied");
-      promptStatus.textContent = statusMsg;
-      promptStatus.classList.add("ok");
-      clearTimeout(copyResetTimer);
-      copyResetTimer = setTimeout(() => {
-        btn.classList.remove("copied");
-        promptStatus.textContent = "Copy a prompt, attach your paper PDF, then paste the returned JSON below.";
-        promptStatus.classList.remove("ok");
-      }, 4500);
-    }).catch(() => {
-      const det = document.querySelector(".prompt-details");
-      if (det) det.open = true;
-      promptStatus.textContent = "Clipboard blocked — select and copy the prompt shown below.";
-      promptStatus.classList.remove("ok");
-    });
-  });
+function downloadSpec(specObj) {
+  const slug = specObj.meta?.slug || "jie-highlight";
+  const clean = structuredClone(specObj);
+  if (clean.visual && clean.visual.image_data_uri) delete clean.visual.image_data_uri;
+  const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${slug}_spec.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
-wireCopyButton("copyWebPrompt", WEB_LLM_PROMPT, "Copied! Attach your PDF & paste into ChatGPT, Claude.ai, or Gemini.");
-wireCopyButton("copyAgentPrompt", AGENT_PROMPT, "Copied! Paste into Claude Code, Codex, or Cursor in your paper folder.");
+function parseDraftInput(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    draftSpec = null; draftValidation = null;
+    renderModalChecks(null, true);
+    return;
+  }
+  try {
+    // Strip optional markdown code fences if author copied ```json ... ```
+    const cleaned = trimmed.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "");
+    const parsed = JSON.parse(cleaned);
+    draftSpec = parsed;
+    draftValidation = validateSpecClient(parsed);
+    renderModalChecks(draftValidation, false);
+  } catch (err) {
+    draftSpec = null;
+    draftValidation = { errors: [`JSON syntax error: ${err.message}`], warnings: [], words: 0, nums: 0, ptype: "?", mode: "?" };
+    renderModalChecks(draftValidation, false);
+  }
+}
 
+/* Modal Controls */
+const modalBackdrop = document.getElementById("modalBackdrop");
+function openModal() {
+  modalBackdrop.classList.add("open");
+  if (isCustomMode && !document.getElementById("specInput").value.trim()) {
+    document.getElementById("specInput").value = JSON.stringify(currentSpec, null, 2);
+  }
+  parseDraftInput(document.getElementById("specInput").value);
+}
+function closeModal() { modalBackdrop.classList.remove("open"); }
+
+document.getElementById("openModalBtn").addEventListener("click", openModal);
+document.getElementById("editCustomBtn").addEventListener("click", openModal);
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/* Copy buttons */
+document.getElementById("promptPreviewBox").textContent = WEB_LLM_PROMPT;
+let agentTimer = null;
+document.getElementById("copyAgentBtn").addEventListener("click", () => {
+  const btn = document.getElementById("copyAgentBtn");
+  copyText(AGENT_PROMPT).then(() => {
+    btn.classList.add("copied");
+    btn.textContent = "Copied! Paste into your AI assistant";
+    clearTimeout(agentTimer);
+    agentTimer = setTimeout(() => { btn.classList.remove("copied"); btn.textContent = "Copy AI instruction"; }, 3500);
+  }).catch(() => {
+    window.prompt("Copy this instruction for your AI assistant:", AGENT_PROMPT);
+  });
+});
+
+let webTimer = null;
+document.getElementById("copyWebPrompt").addEventListener("click", () => {
+  const btn = document.getElementById("copyWebPrompt");
+  const note = document.getElementById("webPromptNote");
+  copyText(WEB_LLM_PROMPT).then(() => {
+    btn.classList.add("copied");
+    btn.textContent = "Copied!";
+    note.textContent = "Copied — attach your paper PDF in ChatGPT, Claude.ai, or Gemini and paste.";
+    clearTimeout(webTimer);
+    webTimer = setTimeout(() => {
+      btn.classList.remove("copied");
+      btn.textContent = "Copy Web AI Prompt";
+      note.textContent = "Copy the JIE prompt, attach your accepted paper PDF, and run it.";
+    }, 4000);
+  }).catch(() => {
+    document.getElementById("promptDetails").open = true;
+    note.textContent = "Clipboard blocked — copy the prompt from the box below.";
+  });
+});
+
+/* Example Tabs */
 document.querySelectorAll("[data-example]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-example]").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    applySpec(structuredClone(EXAMPLES[btn.getAttribute("data-example")]));
+    uploadedExhibitUri = null;
+    curT = 0.2;
+    setStageSpec(structuredClone(EXAMPLES[btn.getAttribute("data-example")]), false);
   });
 });
 
-document.getElementById("specInput").addEventListener("input", (e) => {
-  try {
-    const parsed = JSON.parse(e.target.value);
-    applySpec(parsed, false);
-  } catch (err) {
-    renderChecks({ errors: [`JSON syntax error: ${err.message}`], warnings: [], words: 0, nums: 0, ptype: "?", mode: "?" });
-  }
-});
-
+/* Modal inputs & preview action */
+document.getElementById("specInput").addEventListener("input", (e) => parseDraftInput(e.target.value));
 document.getElementById("specFile").addEventListener("change", (e) => {
   const f = e.target.files?.[0]; if (!f) return;
+  document.getElementById("specFileStatus").textContent = f.name;
   f.text().then(txt => {
-    try { applySpec(JSON.parse(txt), true); }
-    catch (err) { renderChecks({ errors: [`Could not parse ${f.name}: ${err.message}`], warnings: [], words: 0, nums: 0, ptype: "?", mode: "?" }); }
+    document.getElementById("specInput").value = txt;
+    parseDraftInput(txt);
   });
 });
-
 document.getElementById("imgFile").addEventListener("change", (e) => {
   const f = e.target.files?.[0]; if (!f) return;
   const r = new FileReader();
   r.onload = () => {
     uploadedExhibitUri = r.result;
     document.getElementById("imgStatus").textContent = f.name;
-    applySpec(currentSpec, false);
+    if (draftSpec) parseDraftInput(document.getElementById("specInput").value);
+    if (isCustomMode) buildStageFromSpec(currentSpec);
   };
   r.readAsDataURL(f);
 });
-
+document.getElementById("applyPreviewBtn").addEventListener("click", () => {
+  if (!draftSpec || !draftValidation || draftValidation.errors.length > 0) return;
+  curT = 0.2;
+  setStageSpec(draftSpec, true, draftValidation);
+  closeModal();
+});
 document.getElementById("downloadBtn").addEventListener("click", () => {
-  const slug = currentSpec.meta?.slug || "jie-highlight";
-  const blob = new Blob([JSON.stringify(currentSpec, null, 2) + "\n"], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${slug}_spec.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  if (draftSpec && draftValidation && draftValidation.errors.length === 0) downloadSpec(draftSpec);
+});
+document.getElementById("downloadMainBtn").addEventListener("click", () => downloadSpec(currentSpec));
+
+/* Drag-and-drop spec.json anywhere on the page */
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => {
+  e.preventDefault();
+  const f = e.dataTransfer?.files?.[0];
+  if (!f) return;
+  if (f.name.endsWith(".json")) {
+    f.text().then(txt => {
+      document.getElementById("specInput").value = txt;
+      document.getElementById("specFileStatus").textContent = f.name;
+      openModal();
+    });
+  } else if (f.type.startsWith("image/")) {
+    const r = new FileReader();
+    r.onload = () => {
+      uploadedExhibitUri = r.result;
+      document.getElementById("imgStatus").textContent = f.name;
+      if (isCustomMode) buildStageFromSpec(currentSpec);
+      else openModal();
+    };
+    r.readAsDataURL(f);
+  }
 });
 
+/* Player Controls */
 const scrub = document.getElementById("scrub"), playBtn = document.getElementById("playBtn"), readout = document.getElementById("timeReadout");
 playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; });
 scrub.addEventListener("input", () => { playing = false; playBtn.textContent = "Play"; curT = parseFloat(scrub.value); setReelTime(curT); });
 document.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => { playing = false; playBtn.textContent = "Play"; curT = parseFloat(btn.getAttribute("data-jump")); scrub.value = String(curT); setReelTime(curT); }));
 
 window.addEventListener("resize", fitStage);
-applySpec(structuredClone(EXAMPLES.quantitative), true);
-fitStage();
+setStageSpec(structuredClone(EXAMPLES.quantitative), false);
 
 function tick(now) {
   const dt = (now - lastTs) / 1000; lastTs = now;

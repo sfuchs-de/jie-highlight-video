@@ -6,11 +6,13 @@ Authors submit only their verified **`spec.json`** (plus optional main exhibit P
 
 ---
 
-## Option 1: Point a Coding Agent at This Repo (Claude Code, Codex, Cursor, Gemini CLI, Antigravity)
+## Option 1: Point Your AI Assistant at This Repo (Recommended)
 
-Clone the repo (or just give your agent the repo URL) and prompt:
+Point Claude Code, Codex, Cursor, Gemini CLI, or Antigravity at this repository alongside your accepted PDF (and optional main exhibit PNG):
 
-> Follow the instructions in `SKILL.md` at `https://github.com/sfuchs-de/jie-highlight-video` to create a JIE Research Highlight for my accepted paper `paper.pdf` (highlighting `figure1.png` as the main exhibit). Run `verify`, build `preview.html`, and package the submission zip.
+> Follow `SKILL.md` at `https://github.com/sfuchs-de/jie-highlight-video` to create a 30.5-second JIE Research Highlight for my accepted paper `paper.pdf` (highlighting `figure1.png` as the main exhibit, if applicable). Verify it, open `preview.html` so I can review it, and package the submission zip.
+
+Your assistant handles everything locally — reads the paper, checks draft-only wording and contribution coverage, opens `preview.html` in your browser, and creates `<slug>_jie_submission.zip` to send back to the JIE Media Editor.
 
 Requirements: **Python 3.10+ only** (zero `pip install` needed for `init`, `verify`, `build --html-only`, and `bundle`; `.pdf` source verification uses Poppler's `pdftotext`, while `.txt` drafts require nothing extra). Optional local MP4 rendering uses Node 22+, Chrome, and `ffmpeg`.
 
@@ -26,13 +28,11 @@ python3 scripts/jie_reel.py build --from-bundle spec.json
 
 ---
 
-## Option 2: No Terminal / Web LLM Only (ChatGPT, Claude.ai, Gemini) + Browser Previewer
+## Option 2: No Terminal / Browser Chat Only (ChatGPT, Claude.ai, Gemini)
 
-1. Open the **Browser Previewer** at **[sfuchs-de.github.io/jie-highlight-video](https://sfuchs-de.github.io/jie-highlight-video/)** (runs 100% in your browser; nothing is uploaded) and click **Copy Web AI Prompt** *(or copy [`PROMPT_FOR_WEB_LLM.md`](PROMPT_FOR_WEB_LLM.md))*.
-2. Paste the prompt into ChatGPT, Claude.ai, or Gemini and attach your accepted paper PDF.
-3. Paste the returned `spec.json` into the previewer (and optionally drop your main figure PNG for Scene 3).
-4. Watch the live 60fps preview in the exact locked JIE layout, check that all format checks show **VALID**, and click **Download Verified spec.json**.
-5. Send `spec.json` (and your exhibit PNG, if used) to the JIE Media Editor.
+1. Open the showcase page at **[sfuchs-de.github.io/jie-highlight-video](https://sfuchs-de.github.io/jie-highlight-video/)** and click **Using ChatGPT / Claude in a browser?** at the bottom right.
+2. Click **Copy Web AI Prompt**, attach your accepted paper PDF in ChatGPT / Claude.ai / Gemini, and run it.
+3. Paste or drop the returned `spec.json` (plus your optional exhibit PNG) into the modal, click **Preview on Stage**, and click **Download Verified spec.json** to send to the JIE Media Editor.
 
 ---
 
