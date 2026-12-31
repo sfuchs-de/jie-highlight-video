@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "JIE Research Highlight Content Spec (Locked Presentation)",
-  "description": "Content-only specification for a 30.5-second JIE Research Highlight video. Layout, colors (#FFFFFF / #9E9018 / #181711), typography, resolution (1920x1080 @ 30fps), and timing are locked by the JIE renderer. Use ==phrase== for olive-gold accent; raw HTML tags are forbidden.",
+  "title": "JIE Research Highlight Content Spec (Locked Presentation, Curated Layouts v2.0)",
+  "description": "Content-only specification for a 30.5-second JIE Research Highlight video. Colors (#FFFFFF / #9E9018 / #181711), C1 bookends, typography, resolution (1920x1080 @ 30fps), and timing are locked by the JIE renderer. Authors may choose only from curated JIE layout presets (idea.layout, visual.frame, findings.layout). Use ==phrase== for olive-gold accent; raw HTML tags are forbidden.",
   "type": "object",
   "additionalProperties": false,
   "required": ["meta", "cover", "idea", "visual", "findings", "outro", "verification"],
@@ -36,6 +36,12 @@
       "additionalProperties": false,
       "required": ["kicker", "headline", "steps"],
       "properties": {
+        "layout": {
+          "type": "string",
+          "enum": ["milestone_rail", "design_sheet", "roadmap_ledger", "benchmark_contrast"],
+          "default": "milestone_rail",
+          "description": "Curated JIE Scene 2 layout preset."
+        },
         "kicker": { "type": "string", "maxLength": 32 },
         "headline": { "type": "string", "maxLength": 95 },
         "steps": {
@@ -59,7 +65,16 @@
       "type": "object",
       "required": ["mode", "kicker", "headline"],
       "properties": {
-        "mode": { "type": "string", "enum": ["author_exhibit", "mechanism_diagram", "qualitative_shift"] },
+        "mode": {
+          "type": "string",
+          "enum": ["author_exhibit", "mechanism_diagram", "qualitative_shift", "comparison_bars", "regime_matrix"]
+        },
+        "frame": {
+          "type": "string",
+          "enum": ["gallery", "full_width", "borderless"],
+          "default": "gallery",
+          "description": "Curated JIE exhibit framing preset when mode is author_exhibit."
+        },
         "kicker": { "type": "string", "maxLength": 48 },
         "headline": { "type": "string", "maxLength": 95 },
         "exhibit_label": { "type": "string", "maxLength": 40 },
@@ -120,6 +135,39 @@
               "emphasis": { "type": "string", "enum": ["olive", "ink", "muted"] }
             }
           }
+        },
+        "bars": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "description": "True-to-scale horizontal bars for comparison_bars mode.",
+          "items": {
+            "type": "object",
+            "required": ["label", "value", "display"],
+            "properties": {
+              "label": { "type": "string", "maxLength": 42 },
+              "value": { "type": "number", "minimum": 0 },
+              "display": { "type": "string", "maxLength": 18 },
+              "emphasis": { "type": "string", "enum": ["olive", "ink", "muted"] }
+            }
+          }
+        },
+        "row_labels": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string", "maxLength": 28 } },
+        "col_labels": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string", "maxLength": 28 } },
+        "cells": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Four cells in row-major order [r1c1, r1c2, r2c1, r2c2] for regime_matrix mode.",
+          "items": {
+            "type": "object",
+            "required": ["title", "body"],
+            "properties": {
+              "title": { "type": "string", "maxLength": 42 },
+              "body": { "type": "string", "maxLength": 110 },
+              "highlight": { "type": "boolean" }
+            }
+          }
         }
       }
     },
@@ -128,8 +176,15 @@
       "additionalProperties": false,
       "required": ["kicker", "headline", "items"],
       "properties": {
+        "layout": {
+          "type": "string",
+          "enum": ["booktabs_table", "dot_tracks", "thesis_split", "micro_bars", "marginalia", "vertical_cascade"],
+          "description": "Curated sober JIE Scene 4 layout preset (no giant KPI callouts)."
+        },
         "kicker": { "type": "string", "maxLength": 36 },
         "headline": { "type": "string", "maxLength": 95 },
+        "thesis_title": { "type": "string", "maxLength": 95, "description": "Optional core takeaway heading for thesis_split layout (defaults to outro.thesis)." },
+        "thesis_body": { "type": "string", "maxLength": 170, "description": "Optional 1-sentence elaboration for thesis_split layout." },
         "items": {
           "type": "array",
           "minItems": 3,
@@ -139,11 +194,26 @@
             "additionalProperties": false,
             "required": ["mark", "label", "title", "body"],
             "properties": {
-              "mark": { "type": "string", "maxLength": 20 },
+              "mark": { "type": "string", "maxLength": 24 },
               "label": { "type": "string", "maxLength": 36 },
               "title": { "type": "string", "maxLength": 48 },
               "body": { "type": "string", "maxLength": 135 },
-              "featured": { "type": "boolean" }
+              "unit": { "type": "string", "maxLength": 32, "description": "Optional concise unit/context subtitle shown under mark in booktabs_table and vertical_cascade." },
+              "featured": { "type": "boolean" },
+              "compare": {
+                "type": "object",
+                "description": "Verified numeric pair required for true-to-scale dot_tracks (F6) and micro_bars (F1) layouts.",
+                "additionalProperties": false,
+                "required": ["a_label", "a_value", "b_label", "b_value"],
+                "properties": {
+                  "a_label": { "type": "string", "maxLength": 34 },
+                  "a_value": { "type": "number" },
+                  "a_display": { "type": "string", "maxLength": 16 },
+                  "b_label": { "type": "string", "maxLength": 34 },
+                  "b_value": { "type": "number" },
+                  "b_display": { "type": "string", "maxLength": 16 }
+                }
+              }
             }
           }
         }

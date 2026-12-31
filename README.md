@@ -36,13 +36,15 @@ python3 scripts/jie_reel.py build --from-bundle spec.json
 
 ---
 
-## Three Paper-Type Flows
+## Curated JIE Layout Presets & Slide-by-Slide Picker
 
-| `paper_type` | Scene 2 (3 Columns) | Scene 3 Visual | Scene 4 (3 Pillars) |
-|---|---|---|---|
-| `empirical` | Empirical Design (Setting & data · Identification · Outcomes) | Author figure/table (`author_exhibit`) or directional shift | 3 headline causal/empirical estimates |
-| `theory` | Model (Environment · Channel · Equilibrium) | 3-node `mechanism_diagram` + equilibrium strip (or `author_exhibit`) | `Prop. 1` / `Prop. 2` / `Prop. 3` serif results (`0` numbers allowed) |
-| `quantitative` | Contribution (Data · Model & estimation · Counterfactuals) | `qualitative_shift` or `author_exhibit` | 3 headline quantitative magnitudes |
+Every video keeps JIE's locked `C1` olive-gold spine bookends, white paper palette, `30.5s` pacing, and `≤ 195`-word budget, while letting authors pick the clearest editorial layout for each slide directly inside `preview.html` (click **Customize Layouts** in the bottom bar):
+
+| Slide | Curated JIE Presets (Validated by `verify`) |
+|---|---|
+| **Scene 2 (Setup / Framework)** | `milestone_rail` *(default)* · `design_sheet` · `roadmap_ledger` · `benchmark_contrast` |
+| **Scene 3 (Evidence / Mechanism)** | `author_exhibit` (`gallery` / `full_width` / `borderless`) · `qualitative_shift` · `comparison_bars` · `mechanism_diagram` · `regime_matrix` |
+| **Scene 4 (Findings — no blow-up KPIs)** | `booktabs_table` (`F2`) · `dot_tracks` (`F6`) · `thesis_split` (`F5`) · `micro_bars` (`F1`) · `marginalia` (`F3`) · `vertical_cascade` (`F4`) |
 
 ## What the Verification Step Checks
 

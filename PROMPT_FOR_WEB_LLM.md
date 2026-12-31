@@ -41,6 +41,7 @@ Target JSON structure:
     "meta_strip": "Sample, period, or model environment"
   },
   "idea": {
+    "layout": "milestone_rail | design_sheet | roadmap_ledger | benchmark_contrast",
     "kicker": "Empirical Design | Model | Contribution",
     "headline": "Core contribution ==in draft words==",
     "steps": [
@@ -50,11 +51,13 @@ Target JSON structure:
     ]
   },
   "visual": {
-    "mode": "author_exhibit | mechanism_diagram | qualitative_shift",
+    "mode": "author_exhibit | mechanism_diagram | qualitative_shift | comparison_bars | regime_matrix",
+    "frame": "gallery | full_width | borderless",
     "kicker": "Main Evidence | Mechanism | Empirical Pattern",
     "headline": "One clear headline ==in draft words=="
   },
   "findings": {
+    "layout": "booktabs_table | dot_tracks | thesis_split | micro_bars | marginalia | vertical_cascade",
     "kicker": "Empirical Findings | Main Results | Quantitative Results",
     "headline": "Main takeaway ==in draft words==",
     "items": [
@@ -85,9 +88,15 @@ Target JSON structure:
 }
 
 Scene 3 visual fields by mode:
-- author_exhibit: exhibit_label, caption, image_path ("figure1.png"), takeaway_kicker, takeaway_title, takeaway_body, optional highlight_box ({x, y, w, h} in %)
+- author_exhibit (frame: gallery | full_width | borderless): exhibit_label, caption, image_path ("figure1.png"), takeaway_kicker, takeaway_title, takeaway_body, optional highlight_box ({x, y, w, h} in %)
 - mechanism_diagram: nodes (array of 3: {tag, title, body, core}), implication_label, implication
+- regime_matrix: row_labels (2), col_labels (2), cells (4: {title, body, highlight})
+- comparison_bars: bars (2–5: {label, value, display, emphasis: "olive"|"ink"|"muted"}), takeaway_kicker, takeaway_title, takeaway_body
 - qualitative_shift: start_label, end_label, left_axis_label, right_axis_label, x_min, x_max, ticks, tick_suffix, rows (each: {label, start, end, stat, note, emphasis: "olive"|"ink"|"muted"})
+
+Scene 4 optional fields for dot_tracks (F6), micro_bars (F1), and thesis_split (F5):
+- For dot_tracks or micro_bars, add verified numeric `compare: {a_label, a_value, a_display, b_label, b_value, b_display}` on each item in `findings.items`.
+- For thesis_split, optionally add `findings.thesis_title` and `findings.thesis_body`.
 
 Optional preference note (leave blank if you want defaults proposed first):
 ```

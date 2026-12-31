@@ -15,6 +15,7 @@
     "meta_strip": "Transaction-level customs shipments · 2015–2022"
   },
   "idea": {
+    "layout": "milestone_rail",
     "kicker": "Empirical Design",
     "headline": "Event-study design ==from customs shipments==",
     "steps": [
@@ -37,6 +38,7 @@
   },
   "visual": {
     "mode": "author_exhibit",
+    "frame": "gallery",
     "kicker": "Main Evidence",
     "headline": "Import prices rise immediately; ==sourcing adjusts slowly==",
     "exhibit_label": "Figure 1",
@@ -47,6 +49,7 @@
     "takeaway_body": "Tariff-inclusive border prices rise within two quarters while import volumes reallocate slowly."
   },
   "findings": {
+    "layout": "thesis_split",
     "kicker": "Empirical Findings",
     "headline": "High price pass-through. ==Gradual supplier switching.==",
     "items": [

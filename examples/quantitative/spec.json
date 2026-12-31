@@ -15,6 +15,7 @@
     "meta_strip": "U.S. demographic groups · 1996–2018"
   },
   "idea": {
+    "layout": "milestone_rail",
     "kicker": "Contribution",
     "headline": "Constructing ==home trade shares== by group",
     "steps": [
@@ -55,6 +56,7 @@
     ]
   },
   "findings": {
+    "layout": "booktabs_table",
     "kicker": "Quantitative Results",
     "headline": "Lower inflation for all. ==Differences across groups.==",
     "items": [
@@ -63,6 +65,7 @@
         "label": "Overall Inflation",
         "title": "Cumulative inflation held down",
         "body": "Held down inflation with taste change (−4 pp for Black households).",
+        "compare": { "a_label": "Black", "a_value": 4, "a_display": "−4 pp", "b_label": "Typical", "b_value": 10, "b_display": "−10 pp" },
         "featured": false
       },
       {
@@ -70,6 +73,7 @@
         "label": "Gains from Trade",
         "title": "Gains relative to autarky",
         "body": "High for rural and young; low for Black households (smaller over 1996–2018).",
+        "compare": { "a_label": "Autarky", "a_value": 0, "a_display": "0%", "b_label": "Trade", "b_value": 6, "b_display": "~6%" },
         "featured": true
       },
       {
@@ -77,6 +81,7 @@
         "label": "20% Import Price Increase",
         "title": "Young most, older least",
         "body": "Raises prices most for young and least for older households.",
+        "compare": { "a_label": "Older", "a_value": 1.6, "a_display": "+1.6%", "b_label": "Young", "b_value": 2.2, "b_display": "+2.2%" },
         "featured": false
       }
     ]

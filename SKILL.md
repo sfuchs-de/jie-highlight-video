@@ -11,7 +11,12 @@ Create a verified, locked-format **30.5-second** *Journal of International Econo
 
 Do not attempt to modify layout, colors, fonts, resolution, or duration — `scripts/jie_reel.py` hard-locks all of them and rejects override keys:
 - **Canvas & runtime:** `1920×1080`, `30 fps`, **`30.5s`**, silent-first, 5 scenes.
-- **Colors:** Paper white (`#FFFFFF`), JIE olive-gold (`#9E9018` / `#6E6410`), warm charcoal (`#181711`). No dark mode, no extra colors.
+- **Colors & bookends:** Paper white (`#FFFFFF`), JIE olive-gold (`#9E9018` / `#6E6410`), warm charcoal (`#181711`), with locked `C1` Classic Olive Spine opening and closing bookends (Scenes 1 & 5). No dark mode, no extra colors, no blow-up KPI numbers.
+- **Curated JIE layout presets (no custom CSS):** Authors may choose only from JIE-approved structural layouts validated by `verify`:
+  - **Scene 2 (`idea.layout`):** `milestone_rail` *(default)* · `design_sheet` *(2-zone empirical)* · `roadmap_ledger` *(left title + 3 ruled rows)* · `benchmark_contrast` *(standard vs. departure for theory)*
+  - **Scene 3 (`visual.mode` / `visual.frame`):** `author_exhibit` with `frame` in `gallery` (`V1`), `full_width` (`V2`), or `borderless` (`V3`); plus `qualitative_shift`, `comparison_bars`, `mechanism_diagram`, and `regime_matrix`
+  - **Scene 4 (`findings.layout`):** `booktabs_table` (`F2`, default for empirical/quantitative) · `dot_tracks` (`F6`, paired Tufte dot-shift tracks) · `thesis_split` (`F5`, core takeaway left + 3 calm evidence lines right) · `micro_bars` (`F1`, scaled comparison bars + prose) · `marginalia` (`F3`, default for pure theory, numbered `i. ii. iii.`) · `vertical_cascade` (`F4`, vertical Evidence → Payoff spine).
+  *(Graphical integrity: `dot_tracks` and `micro_bars` require verified numeric `compare` pairs `{a_label, a_value, a_display, b_label, b_value, b_display}` on each item so bars and dots remain strictly true-to-scale.)*
 - **Plain text + `==accent==` only:** Never include raw HTML tags (`<span>`, `<b>`, etc.) in `spec.json`. Wrap at most one short phrase per headline in `==...==` for olive-gold emphasis.
 - **Minimalism budgets:** At most **195 visible words** across all 5 scenes — counting kickers, headlines, labels, marks, captions, and body text (per-scene targets: Scene 1 `≤ 28w`, each Scene 2 step `≤ 22w`, each Scene 4 item `≤ 28w`; `verify` prints per-scene counts `S1..S5` so trimming is transparent). Scene 4 `mark` strings `≤ 7` chars render at `64px`; longer marks automatically render at `46px` compact.
 - **Headline number budget:** At most **10 unique headline numbers** across the video. Years/date ranges (`1910–1920`), step indices (`01`–`03`), figure/table/proposition labels (`Figure 1`, `Prop. 1`), and demographic age cutoffs (`under 30`) are treated as context and do **not** count toward the 10-number limit.
@@ -76,13 +81,13 @@ Do not attempt to modify layout, colors, fonts, resolution, or duration — `scr
    ```
    *(Add `--offline` if the DOI is not yet live or you have no network access.)* Fix every `[FAIL]` item until `VERIFICATION: PASS` (or `PASS_WITH_WARNINGS` with no unresolved factual drift). Use the printed `S1..S5` per-scene word counts if trimming to `≤ 195`.
 
-6. **Render and open the browser preview (zero extra installs — Python stdlib only):**
+6. **Render and open the browser preview with Slide-by-Slide Layout Picker (zero extra installs — Python stdlib only):**
    ```bash
    python3 scripts/jie_reel.py build --html-only work/<paper-slug>/spec.json
    ```
-   *(Add `--offline` here too if the DOI is not yet live.)* Open `work/<paper-slug>/preview.html` automatically for the author (`open work/<paper-slug>/preview.html` on macOS, `xdg-open` on Linux, or `start` on Windows) when running interactively, and ask **one quick review question**:
-   > *"The preview is open — want to swap the exhibit, change a headline number, or adjust any wording before I package the submission zip?"*
-   If the author requests tweaks, apply them inside the locked JIE rules, re-run `verify` and `build --html-only`, and re-open `preview.html`.
+   *(Add `--offline` here too if the DOI is not yet live.)* Open `work/<paper-slug>/preview.html` automatically for the author (`open work/<paper-slug>/preview.html` on macOS, `xdg-open` on Linux, or `start` on Windows) when running interactively, and tell them:
+   > *"The preview is open — click **Customize Layouts** in the bottom bar to test Scene 2 (`milestone_rail` / `design_sheet` / `roadmap_ledger` / `benchmark_contrast`), Scene 3 exhibit frames (`gallery` / `full_width` / `borderless`), and Scene 4 findings (`booktabs_table` / `dot_tracks` / `thesis_split` / `micro_bars` / `marginalia` / `vertical_cascade`) live on your paper. Tell me which layouts or copy tweaks you want before I package the submission zip!"*
+   If the author selects `dot_tracks` (`F6`) or `micro_bars` (`F1`), ensure every item in `findings.items` has verified draft-based `compare` pairs (`a_value`, `b_value`), re-run `verify` and `build --html-only`, and re-open `preview.html`.
    *(Optional: if Node 22+, Google Chrome, and `ffmpeg` are installed, drop `--html-only` to also render the `1920×1080` MP4 and QA frames.)*
 
 7. **Package the submission bundle for the JIE Media Editor:**

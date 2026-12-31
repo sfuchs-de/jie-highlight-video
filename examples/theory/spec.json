@@ -15,6 +15,7 @@
     "meta_strip": "Two-country general equilibrium · oligopolistic competition"
   },
   "idea": {
+    "layout": "milestone_rail",
     "kicker": "Model",
     "headline": "Variable markups ==in general equilibrium==",
     "steps": [
@@ -48,6 +49,7 @@
     "implication": "Reciprocal trade agreements restore efficiency when cooperation addresses markup distortions."
   },
   "findings": {
+    "layout": "marginalia",
     "kicker": "Main Results",
     "headline": "Market power ==raises unilateral tariffs==",
     "items": [
