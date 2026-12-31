@@ -1107,11 +1107,19 @@ def verify_spec(spec_path: Path, offline: bool = False, strict: bool = False, fr
     # 3. Word budget, headline number budget, jargon check
     segments = extract_visible_segments(spec)
     word_count = lambda s: sum(1 for tok in s.split() if re.search(r"[A-Za-z0-9]", tok))
+    per_scene_words = {
+        f"scene{i}": sum(word_count(t) for loc, t in segments if loc.startswith(f"Scene {i}"))
+        for i in range(1, 6)
+    }
+    scene_breakdown_str = " · ".join(f"S{i}:{per_scene_words[f'scene{i}']}" for i in range(1, 6))
+    segment_word_counts = [{"location": loc, "visible_words": word_count(t)} for loc, t in segments]
     total_words = sum(word_count(t) for _, t in segments)
     if total_words > MAX_TOTAL_WORDS:
-        errors.append(f"Word budget exceeded: {total_words} visible words > locked max {MAX_TOTAL_WORDS}")
+        errors.append(
+            f"Word budget exceeded: {total_words} visible words > locked max {MAX_TOTAL_WORDS} ({scene_breakdown_str})"
+        )
 
-    s1_words = sum(word_count(t) for loc, t in segments if loc.startswith("Scene 1"))
+    s1_words = per_scene_words["scene1"]
     if s1_words > 28:
         warnings.append(f"Scene 1 cover has {s1_words} words (target <= 28)")
     for loc, t in segments:
@@ -1343,7 +1351,13 @@ def verify_spec(spec_path: Path, offline: bool = False, strict: bool = False, fr
         "doi": meta.get("doi_bare", ""),
         "doi_check": doi_res,
         "number_budget": {"headline_numbers": unique_headline, "count": len(unique_headline), "max_allowed": MAX_HEADLINE_NUMBERS},
-        "word_budget": {"total_words": total_words, "max_allowed": MAX_TOTAL_WORDS, "scene1_words": s1_words},
+        "word_budget": {
+            "total_words": total_words,
+            "max_allowed": MAX_TOTAL_WORDS,
+            "scene1_words": s1_words,
+            "per_scene": per_scene_words,
+            "by_segment": segment_word_counts,
+        },
         "draft_vocabulary": {
             "strict_mode": strict_vocab,
             "skipped_from_bundle": from_bundle,
@@ -1377,6 +1391,8 @@ def verify_spec(spec_path: Path, offline: bool = False, strict: bool = False, fr
 def render_verification_markdown(rep: dict[str, Any]) -> str:
     nb, wb, dv, cc = rep["number_budget"], rep["word_budget"], rep["draft_vocabulary"], rep["contribution_coverage"]
     nums_str = ", ".join(f"`{n}`" for n in nb["headline_numbers"]) or "_None_"
+    ps = wb.get("per_scene") or {}
+    ps_str = " · ".join(f"S{i}:{ps.get(f'scene{i}', 0)}" for i in range(1, 6))
     lines = [
         f"# JIE Highlight Verification Report — {rep['paper_title']}",
         "",
@@ -1386,7 +1402,7 @@ def render_verification_markdown(rep: dict[str, Any]) -> str:
         f"- **Contribution Coverage:** **{cc['covered_count']} / {cc['highlighted_count']}** highlighted Abstract/Intro pillars covered on screen",
         f"- **Draft-Only Vocabulary:** **{dv['draft_body_coverage_pct']}%** ({dv['in_draft_body_words']}/{dv['total_content_words']} content words in draft body; **{dv['out_of_draft_count']}** out-of-draft)",
         f"- **Headline Numbers:** **{nb['count']} / {nb['max_allowed']}** ({nums_str})",
-        f"- **Visible Words:** **{wb['total_words']} / {wb['max_allowed']}**",
+        f"- **Visible Words:** **{wb['total_words']} / {wb['max_allowed']}** ({ps_str})",
         "",
     ]
     if rep["errors"]:
@@ -1586,8 +1602,10 @@ def cmd_verify(args: argparse.Namespace) -> None:
     print(f"  Live DOI:        {rep['doi_check']['status']} ({rep['doi']})")
     print(f"  Contributions:   {cc['covered_count']}/{cc['highlighted_count']} highlighted pillars covered")
     print(f"  Draft vocab:     {vocab_line}")
+    wb_ps = rep["word_budget"].get("per_scene") or {}
+    ps_str = " · ".join(f"S{i}:{wb_ps.get(f'scene{i}', 0)}" for i in range(1, 6))
     print(f"  Headline nums:   {rep['number_budget']['count']}/{rep['number_budget']['max_allowed']}")
-    print(f"  Visible words:   {rep['word_budget']['total_words']}/{rep['word_budget']['max_allowed']}")
+    print(f"  Visible words:   {rep['word_budget']['total_words']}/{rep['word_budget']['max_allowed']} ({ps_str})")
     print(f"  Claims matched:  {sum(1 for c in rep['claims'] if c['all_matched'])}/{len(rep['claims'])}")
     print(f"  Report saved:    {rep['report_md']}")
     for w in rep["warnings"]:

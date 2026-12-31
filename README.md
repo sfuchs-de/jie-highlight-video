@@ -10,14 +10,14 @@ Authors submit only their verified **`spec.json`** (plus optional main exhibit P
 
 Point Claude Code, Codex, Cursor, Gemini CLI, or Antigravity at this repository alongside your accepted PDF (and optional main exhibit PNG):
 
-> Follow `SKILL.md` at `https://github.com/sfuchs-de/jie-highlight-video` to create a 30.5-second JIE Research Highlight for my accepted paper `paper.pdf` (highlighting `figure1.png` as the main exhibit, if applicable). Verify it, open `preview.html` so I can review it, and package the submission zip.
+> Follow `SKILL.md` at `https://github.com/sfuchs-de/jie-highlight-video` to create a 30.5-second JIE Research Highlight for my accepted paper `paper.pdf` (and optional exhibit PNG). First propose a brief 4-point storyboard plan with defaults so I can confirm or tweak the exhibit and headline results, then verify it, open `preview.html` for a quick review, and package the submission zip.
 
-Your assistant handles everything locally — reads the paper, checks draft-only wording and contribution coverage, opens `preview.html` in your browser, and creates `<slug>_jie_submission.zip` to send back to the JIE Media Editor.
+Your assistant handles everything locally — checks your preferences on the exhibit and headline numbers (or uses paper defaults if you say "just generate it"), verifies draft-only wording and contribution coverage, opens `preview.html` in your browser for a quick polish pass, and creates `<slug>_jie_submission.zip` to send back to the JIE Media Editor.
 
 Requirements: **Python 3.10+ only** (zero `pip install` needed for `init`, `verify`, `build --html-only`, and `bundle`; `.pdf` source verification uses Poppler's `pdftotext`, while `.txt` drafts require nothing extra). Optional local MP4 rendering uses Node 22+, Chrome, and `ffmpeg`.
 
 ```bash
-# Manual CLI equivalents
+# Manual CLI equivalents (add --offline on verify/build/bundle if DOI is not yet live)
 python3 scripts/jie_reel.py init my-paper --type quantitative --visual author_exhibit
 python3 scripts/jie_reel.py verify work/my-paper/spec.json
 python3 scripts/jie_reel.py build --html-only work/my-paper/spec.json
@@ -31,7 +31,7 @@ python3 scripts/jie_reel.py build --from-bundle spec.json
 ## Option 2: No Terminal / Browser Chat Only (ChatGPT, Claude.ai, Gemini)
 
 1. Open the showcase page at **[sfuchs-de.github.io/jie-highlight-video](https://sfuchs-de.github.io/jie-highlight-video/)** and click **Using ChatGPT / Claude in a browser?** at the bottom right.
-2. Click **Copy Web AI Prompt**, attach your accepted paper PDF in ChatGPT / Claude.ai / Gemini, and run it.
+2. Click **Copy Web AI Prompt**, attach your accepted paper PDF in ChatGPT / Claude.ai / Gemini, confirm or tweak the 4-point storyboard defaults, and get your `spec.json`.
 3. Paste or drop the returned `spec.json` (plus your optional exhibit PNG) into the modal, click **Preview on Stage**, and click **Download Verified spec.json** to send to the JIE Media Editor.
 
 ---
